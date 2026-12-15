@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 
 from evaluation.run import box_metrics, grasp_metrics, parse
+from evaluation.visualize import render, save_preview
 from scripts.annotation_patch import create_patch, restore
 from scripts.clean_realvlg import build, check, pairs
 from scripts.verify_realvlg import verify
@@ -97,3 +98,28 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(box_metrics([1, 2, 3, 4], [1, 2, 3, 4])["giou"], 1)
         self.assertEqual(grasp_metrics("contact", C, dict(contact_points=[C[2:] + C[:2]]))["gacc"], 1)
         self.assertEqual(grasp_metrics("grasp", [20.0, 30.0, 180.0, 20.0], dict(grasps=[G]))["gacc"], 1)
+
+
+class TestVisualization(unittest.TestCase):
+    def test_overlays(self):
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / "input.png"
+            src.write_bytes(png(np.zeros((90, 120, 3), np.uint8)))
+            mask = np.zeros((90, 120), bool)
+            mask[10:60, 20:90] = True
+            for task, pred in [
+                ("bbox", [20, 10, 90, 60]),
+                ("sam", [20, 10, 90, 60]),
+                ("grasp", [60, 45, 30, 50]),
+                ("contact", [30, 45, 85, 42]),
+            ]:
+                path = Path(tmp) / "out" / (task + ".png")
+                save_preview(dict(image_path=src), task, pred, mask if task == "sam" else None, path)
+                image = cv2.imread(str(path))
+                self.assertEqual(image.shape, (90, 120, 3))
+                self.assertGreater(image.max(), 0)
+                if task == "sam":
+                    self.assertTrue(image[35, 55].any())
+            self.assertFalse(cv2.imread(str(src)).any())
+            with self.assertRaises(ValueError):
+                render(src, "sam", [1, 2, 3, 4], mask.T)

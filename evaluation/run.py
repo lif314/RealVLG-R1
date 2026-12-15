@@ -137,13 +137,16 @@ def segment(sam, row, pred, path):
     if path:
         if not cv2.imwrite(str(path), mask.astype(np.uint8) * 255):
             raise OSError(path)
-        return {}
+        return {}, mask
     raw = cv2.imread(row["mask_path"], cv2.IMREAD_UNCHANGED)
     if raw is None or raw.shape != mask.shape:
         raise ValueError(row["mask_path"])
     gt = raw == int(row["object_id"]) if "seg_mask_instances_combi" in row["mask_path"] else raw > 0
     inter = int((mask & gt).sum())
-    return {"iou": float(inter / max(1, (gt | mask).sum())), "f1": float(2 * inter / max(1, gt.sum() + mask.sum()))}
+    return {
+        "iou": float(inter / max(1, (gt | mask).sum())),
+        "f1": float(2 * inter / max(1, gt.sum() + mask.sum())),
+    }, mask
 
 
 def main():
@@ -158,6 +161,13 @@ def main():
     source.add_argument("--image")
     source.add_argument("--root", type=Path)
     parser.add_argument("--instruction")
+    parser.add_argument(
+        "--visualize",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Save prediction overlays (default on for single images)",
+    )
+    parser.add_argument("--show", action="store_true", help="Open the single-image preview in the local viewer")
     parser.add_argument("--sam-checkpoint")
     parser.add_argument("--device")
     parser.add_argument("--camera", choices=["kinect", "realsense"], default="kinect")
@@ -167,6 +177,9 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=512)
     args = parser.parse_args()
+    if args.show and (not args.image or args.visualize is False):
+        parser.error("--show requires --image and visualization enabled")
+    visualize = bool(args.image) if args.visualize is None else args.visualize
     if args.image and not args.instruction:
         parser.error("--image requires --instruction")
     if args.task == "sam" and not args.sam_checkpoint:
@@ -196,10 +209,11 @@ def main():
                     count += 1
                     pred = parse(args.task, text)
                     metrics = {}
+                    mask = None
                     if pred:
                         valid += 1
                         if args.task == "sam":
-                            metrics = segment(sam, row, pred, dest / "mask.png" if args.image else None)
+                            metrics, mask = segment(sam, row, pred, dest / "mask.png" if args.image else None)
                         elif not args.image:
                             metrics = (
                                 box_metrics(pred, row["bbox"])
@@ -210,6 +224,15 @@ def main():
                         sums[key] += val
                     result = {k: row.get(k) for k in ("image_path", "description", "object_id")}
                     result.update(prediction=pred, metrics=metrics)
+                    if pred and visualize:
+                        from evaluation.visualize import save_preview
+
+                        path = (
+                            dest / f"{Path(args.image).stem}_prediction.png"
+                            if args.image
+                            else dest / "previews" / split / f"{count:06}.png"
+                        )
+                        result["preview"] = save_preview(row, args.task, pred, mask, path, args.show)
                     print(json.dumps(result, ensure_ascii=False), file=out, flush=True)
                     if args.image:
                         print(result)

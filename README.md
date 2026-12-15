@@ -254,10 +254,14 @@ python -m evaluation.compare_labels /path/to/GraspNet_VLG.zip \
 
 ## Inference
 
-Use the model paths above with an RGB image and an English referring expression. The runner prints the prediction and writes JSONL. SAM2 also saves `mask.png`. Box coordinates are xyxy, contact coordinates are two xy points, and grasp parameters are center x, center y, angle in degrees and opening width in pixels.
+Use the model paths above with an RGB image and an English referring expression. The runner prints the prediction and the path to a full-resolution `<image_stem>_prediction.png` under `OUTPUT/MODEL/TASK/CAMERA/`. Single images save a preview by default. Use `--show` to open it in your desktop image viewer, or `--no-visualize` to skip the preview. On headless servers simply open the saved PNG locally. SAM2 also saves `mask.png`. The overlay uses teal for boxes and mask fill, gold for the two grasp jaws, white for the grasp center, and two colored dots for contacts.
+
+For dataset evaluation add `--visualize` to save numbered overlays under `previews/SPLIT/`. Each successful row in the JSONL includes a `preview` path. Use `--limit` to bound disk usage. Failed predictions have no preview.
+
+Box coordinates are xyxy, contact coordinates are two xy points, and grasp parameters are center x, center y, angle in degrees and opening width in pixels.
 
 ```bash
-one=(--image image.png --instruction "The scissors next to the toothpaste tube")
+one=(--image data/GraspNet_VLG/scenes/scene_0100/kinect/rgb/0000.png --instruction "A pair of gray and yellow scissors with blue handles, positioned near a toothpaste tube.")
 python -m evaluation.run "${one[@]}" --task bbox --model "$bbox"
 python -m evaluation.run "${one[@]}" --task grasp --model "$grasp"
 python -m evaluation.run "${one[@]}" --task contact --model "$contact"
