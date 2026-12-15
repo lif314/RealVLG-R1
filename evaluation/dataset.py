@@ -1,5 +1,6 @@
-import os
 import json
+import os
+
 from torch.utils.data import Dataset
 
 
@@ -7,15 +8,15 @@ class GraspNetVLGDataset(Dataset):
     """
     GraspNet Visual-Language Grounding Dataset Loader
     仅包含三个测试划分：
-        - seen:    scene_0100 ~ scene_0119
-        - similar: scene_0120 ~ scene_0149
-        - novel:   scene_0150 ~ scene_0189
+        - seen:    scene_0100 ~ scene_0129
+        - similar: scene_0130 ~ scene_0159
+        - novel:   scene_0160 ~ scene_0189
     每个场景仅加载第一帧 0000.json
     """
 
     def __init__(self, data_root, camera_mode="kinect", split="seen"):
-        assert split in ["seen", "similar", "novel"], \
-            f"❌ Invalid split: {split}, must be one of ['seen', 'similar', 'novel']"
+        if split not in ("seen", "similar", "novel"):
+            raise ValueError(split)
 
         self.data_root = data_root
         self.metadata_dir = os.path.join(data_root, "metadata", camera_mode)
@@ -33,12 +34,8 @@ class GraspNetVLGDataset(Dataset):
         for scene_id in scene_range:
             scene_name = f"scene_{scene_id:04d}"
             scene_dir = os.path.join(self.metadata_dir, scene_name)
-            if not os.path.exists(scene_dir):
-                continue
 
             json_path = os.path.join(scene_dir, "0000.json")
-            if not os.path.exists(json_path):
-                continue
 
             with open(json_path, "r", encoding="utf-8") as f:
                 objs = json.load(f)
@@ -51,17 +48,19 @@ class GraspNetVLGDataset(Dataset):
                 image_path = os.path.join(self.data_root, obj.get("image_path"))
                 mask_path = os.path.join(self.data_root, obj.get("mask_path", ""))
 
-                self.samples.append({
-                    "scene": scene_name,
-                    "image_name": obj.get("image_name", ""),
-                    "object_id": obj.get("object_id", ""),
-                    "image_path": image_path,
-                    "mask_path": mask_path,
-                    "description": obj.get("description", ""),
-                    "bbox": obj.get("bbox", []),
-                    "grasps": grasps,
-                    "contact_points": obj.get("contact_points", []),
-                })
+                self.samples.append(
+                    {
+                        "scene": scene_name,
+                        "image_name": obj.get("image_name", ""),
+                        "object_id": obj.get("object_id", ""),
+                        "image_path": image_path,
+                        "mask_path": mask_path,
+                        "description": obj.get("description", ""),
+                        "bbox": obj.get("bbox", []),
+                        "grasps": grasps,
+                        "contact_points": obj.get("contact_points", []),
+                    }
+                )
 
         print(f"✅ Loaded {len(self.samples)} samples for split='{split}'")
 

@@ -11,9 +11,7 @@
 set -e
 mkdir -p slurm_logs
 
-source /share/home/u11124/miniconda3/etc/profile.d/conda.sh
-module load gcc/11.4.0
-conda activate realvlgr1
+# Submit from the repository root with the training environment active.
 
 export PYTHONUNBUFFERED=1
 export RAY_DISABLE_DASHBOARD=1
@@ -37,20 +35,20 @@ project_name="RealVLG_GraspNet10P_Contact_7B"
 # RLOO = "rloo"
 adv_estimator=grpo
 experiment_name=${adv_estimator}_${project_name}
-MODEL_PATH=/share/home/u11124/data_10t/llf_data/vlm_models/Qwen2.5-VL-7B-Instruct
-OUTDIR=/share/home/u11124/llf_workspace/RealVLG-R1/outputs/RealVLG_Benchmark/${experiment_name}
-DATA_PATH=/share/home/u11124/ssd_datahome/llf_data
+MODEL_PATH="${MODEL_PATH:-Qwen/Qwen2.5-VL-7B-Instruct}"
+OUTDIR="${OUTDIR:-$PWD/outputs/RealVLG_Benchmark/$experiment_name}"
+DATA_PATH="${DATA_PATH:-$PWD}"
 
 python3 -m verl.trainer.main \
     config=examples/config.yaml \
     algorithm.adv_estimator=${adv_estimator} \
-    data.train_files=${DATA_PATH}/data/train_gs_kn_10p.parquet \
-    data.val_files=${DATA_PATH}/data/test_gs_kn.parquet \
+    data.train_files="${DATA_PATH}/data/train_gs_kn_10p.parquet" \
+    data.val_files="${DATA_PATH}/data/test_gs_kn.parquet" \
     data.format_prompt=./examples/format_prompt/contact_grasp_format.jinja \
     worker.reward.reward_function=./examples/reward_function/contact_grasp.py:compute_score \
     worker.reward.reward_type=batch \
     worker.rollout.tensor_parallel_size=1 \
-    worker.actor.model.model_path=${MODEL_PATH} \
+    worker.actor.model.model_path="${MODEL_PATH}" \
     trainer.project_name=${project_name} \
     trainer.experiment_name=${experiment_name} \
     trainer.n_gpus_per_node=4 \
@@ -60,4 +58,4 @@ python3 -m verl.trainer.main \
     trainer.val_freq=20 \
     trainer.total_epochs=10 \
     trainer.logger='["console","wandb"]' \
-    trainer.save_checkpoint_path=${OUTDIR}
+    trainer.save_checkpoint_path="${OUTDIR}"

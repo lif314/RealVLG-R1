@@ -13,7 +13,7 @@
 </p>
 
   <h3 align="center"><a href="https://lif314.github.io/projects/realvlg_r1/">🌐Project page</a> 
-  | <a href="https://modelscope.cn/datasets/cslinfeili/RealVLG-11B">📊Dataset</a> | <a href="https://modelscope.cn/datasets/cslinfeili/RealVLG-Benchmark/files">📊Models </a> | <a href="https://cvpr.thecvf.com/virtual/2026/poster/36174">📝Paper(CVF)</a> | <a href="https://arxiv.org/abs/2603.14880">📝Paper(arXiv)</a>
+  | <a href="https://modelscope.cn/datasets/cslinfeili/RealVLG-11B">📊ModelScope</a> | <a href="https://huggingface.co/datasets/3David14/RealVLG-11B-Clean">🤗 Clean dataset</a> | <a href="https://modelscope.cn/datasets/cslinfeili/RealVLG-Benchmark/files">📊Models </a> | <a href="https://cvpr.thecvf.com/virtual/2026/poster/36174">📝Paper(CVF)</a> | <a href="https://arxiv.org/abs/2603.14880">📝Paper(arXiv)</a>
   </h3>
   <div align="center"></div>
 </p>
@@ -107,17 +107,51 @@ For more detailed data loading, please refer to `metadata_viewer.py`.
 
 > Note: ``Jacquard_VLG`` is a simulated dataset not discussed in the paper. Its language annotations are derived from ShapeNetSem category labels.
 
+### Original and cleaned releases
+
+| | [ModelScope RealVLG-11B](https://modelscope.cn/datasets/cslinfeili/RealVLG-11B) | [Hugging Face RealVLG-11B-Clean](https://huggingface.co/datasets/3David14/RealVLG-11B-Clean) |
+|---|---|---|
+| Coverage | Four real datasets plus Jacquard | Cornell, VMRD, OCID and GraspNet only |
+| Layout | One archive per source with metadata and metadata_filter | One ZIP per small source and one per GraspNet scene, including both cameras. Extract all into the same parent directory |
+| Targets | Original boxes, poses and contacts | Tight mask boxes, aligned pose/contact lists and referenced assets only |
+| Evaluation | Original benchmark in [Table 4](https://arxiv.org/pdf/2603.14880) | Filtered population and revised targets. Report the version with every score |
+
+Check the Hugging Face card for upload status. A complete download has 193 ZIP files and a SHA-256 manifest.
+
+```bash
+hf download 3David14/RealVLG-11B-Clean --repo-type dataset --local-dir clean
+for archive in clean/*/*.zip; do unzip -qo "$archive" -d data; done
+```
+
+To rebuild locally, install `numpy opencv-python-headless orjson`. Start from the original `metadata` in the four ZIPs. The cleaner skips existing ZIP/report pairs, so use a fresh destination if changing rules. Local `.rejects` files record metadata path, zero-based row and first rejection reason. Empty frame arrays preserve frame numbers.
+
+```bash
+python scripts/clean_realvlg.py /path/to/RealVLG-11B clean-local
+python scripts/verify_realvlg.py clean-local
+```
+
+We require a non-placeholder description containing an English letter, matching image and mask dimensions, and at least 16 foreground pixels. OCID uses the target instance ID. The other three sources use binary SAM2 pseudo-labels. We require a valid in-frame original box with IoU ≥ 0.5 against the mask bounding rectangle. The new box uses original pixels with exclusive right and bottom bounds.
+
+A row must have equal numbers of grasps and contact pairs. Each retained pair has finite in-frame coordinates, edge lengths and contact separation > 1 px, absolute cosine of the first corner angle < 0.2 and opposing edge vectors summing to within 2 px of zero. Contacts match the midpoints of edges (1,2) and (0,3) within 1 px in either order. Both centers must land on foreground. Open jaws can extend beyond the object. Rows with no surviving pairs are removed. These checks cannot establish that every description is semantically correct or that a grasp will succeed on hardware.
+
 ## Benchmarking
 ### Training
+
+Activate the training environment and run from the project root. The original 16 Slurm launchers retain the four-GPU recipes. Adjust scheduler directives for your cluster. Set `MODEL_PATH`, `DATA_PATH` (parent of `data/`) and `OUTDIR` to override defaults. Generate parquet on a filesystem visible to the training workers since paths are absolute. Training selects every tenth frame in scenes 0–99. Validation uses the benchmark test frames, so avoid tuning on these scores.
+
+```bash
+pip install pyarrow
+python scripts/build_gs10p_dataset.py data/GraspNet_VLG --output data
+```
+
 ```bash
 # Bbox
 bash examples/realvlg/bbox/qwen2_5_vl_3b_graspnet10p_bbox_grpo.slurm
 
 # Seg
 # First, download the SAM2 model into `./third_party/sam2/checkpoints/sam2.1_hiera_large.pt`.
-mkdir ./third_party/sam2/checkpoints/
-cd ./third_party/sam2/checkpoints/
-wget https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt
+mkdir -p third_party/sam2/checkpoints
+wget -P third_party/sam2/checkpoints https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt
 
 bash examples/realvlg/bbox_sam2/qwen2_5_vl_3b_graspnet10p_SAM_grpo.slurm
 
@@ -133,83 +167,47 @@ bash examples/realvlg/contact/qwen2_5_vl_3b_graspnet10p_contact_grpo.slurm
 > ```
 
 ### Evaluation
-- Bbox
+
+Run from the repository root with Python 3.10+. For a standalone evaluation environment install PyTorch and torchvision for your CUDA version, then run
+
 ```bash
-model_path=path/to/model/huggingface
-data_root="path/to/GraspNet_VLG"
-output_dir="./outputs/evaluation/bbox"
-python3 evaluation/eval_bbox.py \
-    --model_path=$model_path \
-    --data_root=$data_root \
-    --output_dir=$output_dir
+pip install "transformers==4.53.3" "accelerate>=1.9" pillow opencv-python-headless numpy orjson pyarrow
+# Optional for SAM2
+pip install -e third_party/sam2
+python -m unittest discover -s tests -p test_realvlg.py
 ```
 
-- Bbox+SAM2
+Set the paths to extracted data and [model directories](https://modelscope.cn/datasets/cslinfeili/RealVLG-Benchmark/files). The same commands accept the original or cleaned data root. Use a distinct output directory for each version.
+
 ```bash
-sam_path="./third_party/sam2/checkpoints/sam2.1_hiera_large.pt"
-model_path=path/to/model/huggingface
-data_root="path/to/GraspNet_VLG"
-output_dir="./outputs/evaluation/sam"
-python3 evaluation/eval_sam.py \
-    --model_path=$model_path \
-    --sam_model_path=$sam_path \
-    --data_root=$data_root \
-    --output_dir=$output_dir
+root=data/GraspNet_VLG
+weights=../RealVLG-Benchmark
+bbox="$weights/GSPO_RealVLG_GraspNet10P_Bbox_3B"
+grasp="$weights/GRPO_RealVLG_GraspNet10P_Grasp_3B"
+contact="$weights/GRPO_RealVLG_GraspNet10P_Contact_3B"
+sam=third_party/sam2/checkpoints/sam2.1_hiera_large.pt
+common=(--root "$root" --camera kinect --split all --batch-size 1 --output outputs/clean)
+python -m evaluation.run "${common[@]}" --task bbox --model "$bbox"
+python -m evaluation.run "${common[@]}" --task grasp --model "$grasp"
+python -m evaluation.run "${common[@]}" --task contact --model "$contact"
+python -m evaluation.run "${common[@]}" --task sam --model "$bbox" --sam-checkpoint "$sam"
 ```
 
-- Grasp
-```bash
-model_path=path/to/model/huggingface
-data_root="path/to/GraspNet_VLG"
-output_dir="./outputs/evaluation/grasp"
-python3 evaluation/eval_grasp.py \
-    --model_path=$model_path \
-    --data_root=$data_root \
-    --output_dir=$output_dir
-```
+The default GraspNet protocol uses frame 0000 in scenes 100–129 (Seen), 130–159 (Similar) and 160–189 (Novel). Missing scene files cause an error. Use `--split seen --limit 5` for a smoke test. For Cornell, VMRD or OCID use the corresponding extracted root with `--split all-frames` to evaluate every annotated image. That mode also includes training frames if used on GraspNet.
 
-- Contact
-```bash
-model_path=path/to/model/huggingface
-data_root="path/to/GraspNet_VLG"
-output_dir="./outputs/evaluation/contact"
-python3 evaluation/eval_contact.py \
-    --model_path=$model_path \
-    --data_root=$data_root \
-    --output_dir=$output_dir
-```
+Results under `OUTPUT/MODEL/TASK/CAMERA/` include per-object JSONL and split summaries. Each new run replaces the same split's files. The runner uses greedy decoding, SDPA and left padding. It counts unparseable predictions as zero and reports valid rate separately. The paper reports metrics on valid predictions. Box metrics include IoU, GIoU and the repository's center-distance approximation (`ciou_legacy`). SAM2 returns mask IoU and F1. For grasp and contact we report maximum polygon IoU and success if any one reference has IoU > 0.25 and angular error < 30° modulo 180°. Grasp depth is 40 px and contact rectangles use 80 px depth.
 
 ## Inference
-> TODO
-### Object Detection
+
+Use the model paths above with an RGB image and an English referring expression. The runner prints the prediction and writes JSONL. SAM2 also saves `mask.png`. Box coordinates are xyxy, contact coordinates are two xy points, and grasp parameters are center x, center y, angle in degrees and opening width in pixels.
+
 ```bash
-git clone https://www.modelscope.cn/cslinfeili/RealVLG-R1_GSPO_Bbox_3B.git
-
-python infer_bbox.py
+one=(--image image.png --instruction "The scissors next to the toothpaste tube")
+python -m evaluation.run "${one[@]}" --task bbox --model "$bbox"
+python -m evaluation.run "${one[@]}" --task grasp --model "$grasp"
+python -m evaluation.run "${one[@]}" --task contact --model "$contact"
+python -m evaluation.run "${one[@]}" --task sam --model "$bbox" --sam-checkpoint "$sam"
 ```
-
-
-### Semantic Segmentation
-```bash
-git clone https://www.modelscope.cn/cslinfeili/RealVLG-R1_GSPO_Bbox_3B.git
-
-python infer_sam.py
-```
-
-### 4-DoF Grasping
-```bash
-git clone https://www.modelscope.cn/cslinfeili/RealVLG-R1_GRPO_Grasp_3B.git
-
-python infer_grasp.py
-```
-
-### Contact Point Prediction
-```bash
-git clone https://www.modelscope.cn/cslinfeili/RealVLG-R1_GRPO_Contact_3B.git
-
-python infer_contact.py
-```
-
 
 ## Acknowledgement
 We thank the authors of the following repositories for their open-source code:
