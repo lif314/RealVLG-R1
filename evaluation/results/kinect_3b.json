@@ -1,0 +1,155 @@
+[
+  {
+    "task": "bbox",
+    "split": "seen",
+    "count": 230,
+    "valid": 230,
+    "original": {
+      "iou": 0.9133065884571874,
+      "giou": 0.9021109914674806,
+      "ciou_legacy": 0.9055886389764577
+    },
+    "clean": {
+      "iou": 0.8014434435455349,
+      "giou": 0.7873252946751533,
+      "ciou_legacy": 0.7908137139524579
+    },
+    "checkpoint": "GSPO_RealVLG_GraspNet10P_Bbox_3B",
+    "sam2_clean": {
+      "iou": 0.8572019497946568,
+      "f1": 0.9104324423141599
+    }
+  },
+  {
+    "task": "bbox",
+    "split": "similar",
+    "count": 208,
+    "valid": 208,
+    "original": {
+      "iou": 0.8813900855822909,
+      "giou": 0.8614953058924173,
+      "ciou_legacy": 0.8658441470655388
+    },
+    "clean": {
+      "iou": 0.7777151451223581,
+      "giou": 0.7555058257939954,
+      "ciou_legacy": 0.7594650588767388
+    },
+    "checkpoint": "GSPO_RealVLG_GraspNet10P_Bbox_3B",
+    "sam2_clean": {
+      "iou": 0.8436332324449449,
+      "f1": 0.8915734507576126
+    }
+  },
+  {
+    "task": "bbox",
+    "split": "novel",
+    "count": 89,
+    "valid": 89,
+    "original": {
+      "iou": 0.8844610676102874,
+      "giou": 0.8438512814107768,
+      "ciou_legacy": 0.8559215636415937
+    },
+    "clean": {
+      "iou": 0.7888615168633244,
+      "giou": 0.7462806083457779,
+      "ciou_legacy": 0.7580631759444226
+    },
+    "checkpoint": "GSPO_RealVLG_GraspNet10P_Bbox_3B",
+    "sam2_clean": {
+      "iou": 0.806701747110252,
+      "f1": 0.8621891891770059
+    }
+  },
+  {
+    "task": "grasp",
+    "split": "seen",
+    "count": 230,
+    "valid": 230,
+    "original": {
+      "iou": 0.36648622303992584,
+      "gacc": 0.45652173913043476
+    },
+    "clean": {
+      "iou": 0.3432478733864378,
+      "gacc": 0.40869565217391307
+    },
+    "checkpoint": "GRPO_RealVLG_GraspNet10P_Grasp_3B"
+  },
+  {
+    "task": "grasp",
+    "split": "similar",
+    "count": 208,
+    "valid": 207,
+    "original": {
+      "iou": 0.3092079178651833,
+      "gacc": 0.40384615384615385
+    },
+    "clean": {
+      "iou": 0.2940401389059153,
+      "gacc": 0.3701923076923077
+    },
+    "checkpoint": "GRPO_RealVLG_GraspNet10P_Grasp_3B"
+  },
+  {
+    "task": "grasp",
+    "split": "novel",
+    "count": 89,
+    "valid": 89,
+    "original": {
+      "iou": 0.2674007583336469,
+      "gacc": 0.39325842696629215
+    },
+    "clean": {
+      "iou": 0.2553307738339175,
+      "gacc": 0.3707865168539326
+    },
+    "checkpoint": "GRPO_RealVLG_GraspNet10P_Grasp_3B"
+  },
+  {
+    "task": "contact",
+    "split": "seen",
+    "count": 230,
+    "valid": 230,
+    "original": {
+      "iou": 0.5409370246866101,
+      "gacc": 0.46956521739130436
+    },
+    "clean": {
+      "iou": 0.5180210537095068,
+      "gacc": 0.4608695652173913
+    },
+    "checkpoint": "GRPO_RealVLG_GraspNet10P_Contact_3B"
+  },
+  {
+    "task": "contact",
+    "split": "similar",
+    "count": 208,
+    "valid": 208,
+    "original": {
+      "iou": 0.5258727447147503,
+      "gacc": 0.46634615384615385
+    },
+    "clean": {
+      "iou": 0.5109690868647125,
+      "gacc": 0.4423076923076923
+    },
+    "checkpoint": "GRPO_RealVLG_GraspNet10P_Contact_3B"
+  },
+  {
+    "task": "contact",
+    "split": "novel",
+    "count": 89,
+    "valid": 89,
+    "original": {
+      "iou": 0.4585229360443571,
+      "gacc": 0.4943820224719101
+    },
+    "clean": {
+      "iou": 0.4307398081029492,
+      "gacc": 0.4606741573033708
+    },
+    "checkpoint": "GRPO_RealVLG_GraspNet10P_Contact_3B"
+  }
+]

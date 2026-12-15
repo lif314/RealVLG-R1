@@ -97,7 +97,7 @@ The definition diagrams of bbox and grasp are shown in the figure below:
 
 ### Usage
 
-Download the dataset and extract `xxx_VLG.zip`. In each `xxx_VLG` folder, run `python metadata_viewer.py` to view the data formatting. The left/right keys switch between different objects in the same image, and the up/down keys switch between images. The visualization of different data subsets is shown below:
+For the original ModelScope release, download the dataset and extract `xxx_VLG.zip`. In each `xxx_VLG` folder, run `python metadata_viewer.py` to view the data formatting. The left/right keys switch between different objects in the same image, and the up/down keys switch between images. The visualization of different data subsets is shown below:
 
 | Subdata | Cornell_VLG | VMRD_VLG | OCID_VLG | GraspNet_VLG | Jacquard_VLG |
 |---------|-------------|----------|----------|--------------|---------------|
@@ -116,7 +116,23 @@ For more detailed data loading, please refer to `metadata_viewer.py`.
 | Targets | Original boxes, poses and contacts | Tight mask boxes, aligned pose/contact lists and referenced assets only |
 | Evaluation | Original benchmark in [Table 4](https://arxiv.org/pdf/2603.14880) | Filtered population and revised targets. Report the version with every score |
 
-Check the Hugging Face card for upload status. A complete download has 193 ZIP files and a SHA-256 manifest.
+For **evaluation only**, [download the complete Kinect test archive](https://huggingface.co/datasets/3David14/RealVLG-11B-Clean/resolve/main/kinect-test.tar) and run `mkdir -p data && tar -xf kinect-test.tar -C data`. It contains the exact 90 evaluation frames, 527 objects and 7,695 aligned pairs.
+
+For **all annotations with existing ModelScope data**, use the compact patch. It checks each source JSON against SHA-256 and reconstructs the same metadata as the full ZIPs. The output directory must be new. Link the image and mask directories from your already extracted original datasets.
+
+```bash
+pip install orjson
+hf download 3David14/RealVLG-11B-Clean annotations.patch --repo-type dataset --local-dir clean
+python scripts/annotation_patch.py /path/to/RealVLG-11B clean/annotations.patch --extract-to patched
+original=/absolute/path/to/extracted
+ln -s "$original/GraspNet_VLG/scenes" patched/GraspNet_VLG/
+ln -s "$original/OCID_VLG/ocid_vlg_data" patched/OCID_VLG/
+for d in Cornell_VLG VMRD_VLG; do
+    ln -s "$original/$d/images" "$original/$d/sam2_masks" "patched/$d/"
+done
+```
+
+For **all images and annotations**, check the Hugging Face card for upload status. A complete download has 193 ZIP files and a SHA-256 manifest.
 
 ```bash
 hf download 3David14/RealVLG-11B-Clean --repo-type dataset --local-dir clean
@@ -127,12 +143,26 @@ To rebuild locally, install `numpy opencv-python-headless orjson`. Start from th
 
 ```bash
 python scripts/clean_realvlg.py /path/to/RealVLG-11B clean-local
-python scripts/verify_realvlg.py clean-local
+python scripts/verify_realvlg.py clean-local --source /path/to/RealVLG-11B
 ```
+
+The GraspNet source has no Kinect scene 0186 frame 0078 JSON. We leave it absent. The extra scene 0072 file `0001.png.json` duplicated retained objects from `0001.json` and is excluded. Neither affects the test protocol.
 
 We require a non-placeholder description containing an English letter, matching image and mask dimensions, and at least 16 foreground pixels. OCID uses the target instance ID. The other three sources use binary SAM2 pseudo-labels. We require a valid in-frame original box with IoU ≥ 0.5 against the mask bounding rectangle. The new box uses original pixels with exclusive right and bottom bounds.
 
 A row must have equal numbers of grasps and contact pairs. Each retained pair has finite in-frame coordinates, edge lengths and contact separation > 1 px, absolute cosine of the first corner angle < 0.2 and opposing edge vectors summing to within 2 px of zero. Contacts match the midpoints of edges (1,2) and (0,3) within 1 px in either order. Both centers must land on foreground. Open jaws can extend beyond the object. Rows with no surviving pairs are removed. These checks cannot establish that every description is semantically correct or that a grasp will succeed on hardware.
+
+### Filtering totals
+
+| Source | Input objects | Kept objects | Kept grasp/contact pairs |
+|---|---:|---:|---:|
+| Cornell | 885 | 885 | 4,865 |
+| VMRD | 13,876 | 13,658 | 76,378 |
+| OCID | 11,780 | 11,620 | 66,115 |
+| GraspNet | 768,313 | 618,026 | 8,721,985 |
+| **Total** | **794,854** | **644,189** | **8,869,343** |
+
+Input counts exclude the duplicate file described above. Of 150,665 rejected objects, 93,997 failed box-to-mask-box IoU, 52,827 had no valid aligned pair, 2,714 had too few foreground pixels and 1,127 had missing, invalid or out-of-bounds boxes. Counts use the first failed check. Selection changes which objects remain in each split.
 
 ## Benchmarking
 ### Training
@@ -196,6 +226,31 @@ python -m evaluation.run "${common[@]}" --task sam --model "$bbox" --sam-checkpo
 The default GraspNet protocol uses frame 0000 in scenes 100–129 (Seen), 130–159 (Similar) and 160–189 (Novel). Missing scene files cause an error. Use `--split seen --limit 5` for a smoke test. For Cornell, VMRD or OCID use the corresponding extracted root with `--split all-frames` to evaluate every annotated image. That mode also includes training frames if used on GraspNet.
 
 Results under `OUTPUT/MODEL/TASK/CAMERA/` include per-object JSONL and split summaries. Each new run replaces the same split's files. The runner uses greedy decoding, SDPA and left padding. It counts unparseable predictions as zero and reports valid rate separately. The paper reports metrics on valid predictions. Box metrics include IoU, GIoU and the repository's center-distance approximation (`ciou_legacy`). SAM2 returns mask IoU and F1. For grasp and contact we report maximum polygon IoU and success if any one reference has IoU > 0.25 and angular error < 30° modulo 180°. Grasp depth is 40 px and contact rectangles use 80 px depth.
+
+### 3B checkpoint results on Kinect
+
+We evaluated the released weights without retraining. Entries are percentages ordered **Seen / Similar / Novel**. The first column of scores comes from [Table 4 of the paper](https://arxiv.org/pdf/2603.14880). The two right columns rescore identical predictions on the same 230 / 208 / 89 retained instructions. This isolates the effect of changing reference annotations.
+
+| Checkpoint and metric | Paper, original benchmark | Original labels on retained rows | Clean labels on retained rows |
+|---|---:|---:|---:|
+| GSPO box GIoU | 87.7 / 84.6 / 78.0 | 90.2 / 86.1 / 84.4 | 78.7 / 75.6 / 74.6 |
+| GRPO grasp mIoU | 34.7 / 28.2 / 16.3 | 36.6 / 30.9 / 26.7 | 34.3 / 29.4 / 25.5 |
+| GRPO grasp gAcc | 40.3 / 31.9 / 17.1 | 45.7 / 40.4 / 39.3 | 40.9 / 37.0 / 37.1 |
+| GRPO contact mIoU | 51.9 / 47.8 / 26.9 | 54.1 / 52.6 / 45.9 | 51.8 / 51.1 / 43.1 |
+| GRPO contact gAcc | 33.2 / 31.9 / 20.2 | 47.0 / 46.6 / 49.4 | 46.1 / 44.2 / 46.1 |
+
+On Seen, replacing the source boxes with tight mask boxes lowers GIoU by 11.5 percentage points with predictions fixed. Removing references also reduces the number of accepted grasp matches. Comparisons with paper scores additionally reflect sample selection, prompting and scoring conventions. The paired runs used `--batch-size 6`, PyTorch 2.5.1, Transformers 4.53.3 and the commands above. All predictions parsed except one Similar grasp (207/208 valid).
+
+Using the predicted GSPO boxes with SAM2.1 Hiera Large gave mask mIoU **85.7 / 84.4 / 80.7** and F1 **91.0 / 89.2 / 86.2** against GraspNet SAM2 pseudo-labels. The paper reports different segmentation metrics. See [machine-readable results](evaluation/results/kinect_3b.json).
+
+To rescore the saved predictions with both label versions, keep the original GraspNet ZIP available and run
+
+```bash
+python -m evaluation.compare_labels /path/to/GraspNet_VLG.zip \
+    "outputs/clean/$(basename "$bbox")/bbox/kinect" \
+    "outputs/clean/$(basename "$grasp")/grasp/kinect" \
+    "outputs/clean/$(basename "$contact")/contact/kinect"
+```
 
 ## Inference
 

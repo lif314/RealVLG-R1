@@ -130,6 +130,9 @@ def build(src, out, source, pool):
         for key in z.namelist():
             name = key[len(prefix) :]
             if name.startswith("metadata/") and name.endswith(".json") and safe(name):
+                # A stray 0001.png.json in Kinect scene 72 repeats canonical rows.
+                if source == "GraspNet" and not re.fullmatch(r"\d{4}\.json", Path(name).name):
+                    continue
                 shard = name.split("/")[2] if source == "GraspNet" else source
                 groups[shard].append(name)
         if not groups:

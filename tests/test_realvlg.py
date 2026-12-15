@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 
 from evaluation.run import box_metrics, grasp_metrics, parse
+from scripts.annotation_patch import create_patch, restore
 from scripts.clean_realvlg import build, check, pairs
 from scripts.verify_realvlg import verify
 
@@ -72,7 +73,16 @@ class TestClean(unittest.TestCase):
                 z.writestr("a.png", png(np.zeros((64, 64, 3), np.uint8)))
                 z.writestr("m.png", png(self.mask))
             build(root, root, "OCID", pool)
-            counts = verify(root / "OCID_VLG/OCID.zip")["counts"]
+            path = root / "OCID_VLG/OCID.zip"
+            with ZipFile(root / "OCID_VLG.zip") as source, ZipFile(path) as cleaned:
+                counts = verify(path, source=source)["counts"]
+                with ZipFile(root / "annotations.patch", "w") as patch:
+                    create_patch(source, cleaned, patch)
+                with ZipFile(root / "annotations.patch") as patch:
+                    restore(source, patch, root / "new", "OCID_VLG")
+                for frame in ("01", "02"):
+                    key = f"OCID_VLG/metadata/{frame}.json"
+                    self.assertEqual((root / "new" / key).read_bytes(), cleaned.read(key))
             self.assertEqual((counts["kept"], counts["frames"], counts["pairs_kept"]), (1, 2, 1))
 
 
