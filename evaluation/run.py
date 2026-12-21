@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 import cv2
@@ -91,15 +92,22 @@ def grasp_metrics(task, pred, row):
     else:
         poly, angle = geometry(pred)
         targets = row["contact_points"]
-    best, success = 0.0, False
+    best, success, legacy_angle = 0.0, False, 999.0
     for target in targets:
         other, theta = geometry(target)
         inter, _ = cv2.intersectConvexConvex(poly, other)
         union = cv2.contourArea(poly) + cv2.contourArea(other) - inter
         iou = max(0.0, min(1.0, inter / union)) if union > 0 else 0.0
-        best = max(best, iou)
+        if iou > best:
+            best = iou
+            # Preserve the original scripts' best-IoU matching and automatic
+            # radians heuristic as a separate, explicitly named legacy metric.
+            legacy_pred, legacy_gt = angle, theta
+            if abs(angle) <= np.pi and abs(theta) <= np.pi:
+                legacy_pred, legacy_gt = np.degrees(angle), np.degrees(theta)
+            legacy_angle = abs((legacy_pred - legacy_gt + 90) % 180 - 90)
         success |= iou > 0.25 and abs((angle - theta + 90) % 180 - 90) < 30
-    return {"iou": best, "gacc": int(success)}
+    return {"iou": best, "gacc": int(success), "gacc_best_iou_legacy": int(best > 0.25 and legacy_angle < 30)}
 
 
 def samples(args):
@@ -176,6 +184,9 @@ def main():
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-new-tokens", type=int, default=512)
+    parser.add_argument(
+        "--vision-cache", action="store_true", help="Reuse independent image features across instructions"
+    )
     args = parser.parse_args()
     if args.show and (not args.image or args.visualize is False):
         parser.error("--show requires --image and visualization enabled")
@@ -188,7 +199,7 @@ def main():
         parser.error("batch size, limit and token count must be positive")
     dest = args.output / Path(args.model).name / args.task / args.camera
     dest.mkdir(parents=True, exist_ok=True)
-    model = Qwen2_5VL_Infer(args.model, args.device, args.max_new_tokens)
+    model = Qwen2_5VL_Infer(args.model, args.device, args.max_new_tokens, args.vision_cache)
     if args.task == "sam":
         from sam2.build_sam import build_sam2
         from sam2.sam2_image_predictor import SAM2ImagePredictor
@@ -200,7 +211,10 @@ def main():
         rows = islice(rows, args.limit)
         count = valid = 0
         sums = dict.fromkeys(
-            {"bbox": ["iou", "giou", "ciou_legacy"], "sam": ["iou", "f1"]}.get(args.task, ["iou", "gacc"]), 0.0
+            {"bbox": ["iou", "giou", "ciou_legacy"], "sam": ["iou", "f1"]}.get(
+                args.task, ["iou", "gacc", "gacc_best_iou_legacy"]
+            ),
+            0.0,
         )
         with (dest / f"{split}.jsonl").open("w") as out:
             while batch := list(islice(rows, args.batch_size)):
@@ -223,7 +237,7 @@ def main():
                     for key, val in metrics.items():
                         sums[key] += val
                     result = {k: row.get(k) for k in ("image_path", "description", "object_id")}
-                    result.update(prediction=pred, metrics=metrics)
+                    result.update(prediction=pred, metrics=metrics, response=text)
                     if pred and visualize:
                         from evaluation.visualize import save_preview
 
@@ -249,9 +263,15 @@ def main():
             task=args.task,
             camera=args.camera,
             limit=args.limit,
+            batch_size=args.batch_size,
+            max_new_tokens=args.max_new_tokens,
+            decoding="greedy",
+            vision_cache=args.vision_cache,
+            completed_at=datetime.now(timezone.utc).isoformat(),
         )
         if not args.image:
             summary.update({k: v / count for k, v in sums.items()})
+            summary["valid_only"] = {k: v / valid if valid else None for k, v in sums.items()}
         (dest / f"{split}.json").write_text(json.dumps(summary, indent=2))
         print(summary, flush=True)
 

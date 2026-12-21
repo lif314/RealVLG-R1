@@ -41,7 +41,10 @@ def rescore(archive, folder, split):
                 continue
             valid += 1
             row = matches[0]
-            raw.update(box_metrics(pred, row["bbox"]) if task == "bbox" else grasp_metrics(task, pred, row))
+            metrics = box_metrics(pred, row["bbox"]) if task == "bbox" else grasp_metrics(task, pred, row)
+            # Older prediction files do not have the separate legacy gAcc.
+            # Rescore exactly the metrics present in the saved clean results.
+            raw.update({key: metrics[key] for key in result["metrics"]})
             clean.update(result["metrics"])
     if count != summary["count"] or valid != summary["valid"]:
         raise ValueError("Incomplete or inconsistent prediction file")
