@@ -86,7 +86,7 @@ def export_tables(results, paper, dest):
         "clean_valid_minus_original_valid_pp",
     ]
     with (dest / "comparison.csv").open("w") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         for result in results:
             for key, value in result["clean_all"].items():
