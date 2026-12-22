@@ -1,0 +1,1716 @@
+{
+  "created_at": "2026-12-22T04:34:59.591162+00:00",
+  "dataset": "3David14/RealVLG-11B-Clean",
+  "camera": "kinect",
+  "frame": "0000",
+  "objects": {
+    "seen": 230,
+    "similar": 208,
+    "novel": 89
+  },
+  "python": "3.10.22",
+  "packages": {
+    "torch": "2.5.1+cu124",
+    "torchvision": "0.20.1+cu124",
+    "transformers": "4.53.3",
+    "accelerate": "1.15.0",
+    "numpy": "1.26.4",
+    "pillow": "12.3.0",
+    "tokenizers": "0.21.4",
+    "huggingface-hub": "0.36.2",
+    "safetensors": "0.8.0",
+    "hydra-core": "1.3.8",
+    "iopath": "0.1.10"
+  },
+  "data": {
+    "metadata/kinect/scene_0100/0000.json": "73bab6cad86302beeff19aaaab30f4b194995528cb683e235d512738d82a6d9a",
+    "metadata/kinect/scene_0101/0000.json": "b9c2b9d034858157451674ed27bf7ba53a3b845b7135c751a10b0277714a41f5",
+    "metadata/kinect/scene_0102/0000.json": "38cc295b6b4bb34e8679f5865b298ede931fcb43b8798e5df6cdd3cef3db1bab",
+    "metadata/kinect/scene_0103/0000.json": "07e8c3e2fd6f2a322f793d859a44d5f5c138a042f53b415541ee4e34cabe4eba",
+    "metadata/kinect/scene_0104/0000.json": "64afe1e96476bc80afb317cab463707664a4c12658b2022e6fe7a6be3e69b0a8",
+    "metadata/kinect/scene_0105/0000.json": "44f801526049340069eca54687a1b8cca0c8d8bb9d47954467caeaff42b3c263",
+    "metadata/kinect/scene_0106/0000.json": "2823cd2e0aebed0dfe6d6c905f3b85c12772a64acbb0463e83b1df7147149a38",
+    "metadata/kinect/scene_0107/0000.json": "48e7d191af2549b59c3db0111ed7d8300773ece95b416373b64c992120a721ae",
+    "metadata/kinect/scene_0108/0000.json": "09100b36d426079ad3c412247bfa4dca5641288ee1f1a22c65a91684d597331c",
+    "metadata/kinect/scene_0109/0000.json": "67f10b4190aa97b9f6c895ea2adb99685641e02c3b680d923fca03b48cc9d67b",
+    "metadata/kinect/scene_0110/0000.json": "469b7333938f8f7a4cd8435446f28a1bab844fda59b2644945c36c00e440c1bc",
+    "metadata/kinect/scene_0111/0000.json": "f1fadfb4a9d5bf9557e7d7d3373e596cde49aad8fc6faeb040b16a0db78b6aa5",
+    "metadata/kinect/scene_0112/0000.json": "80f9dfc7c37e3fcbd2fda10c9651aef18ecb5caf311eaeea6d0280b6e6897008",
+    "metadata/kinect/scene_0113/0000.json": "0df63a572e2dc67725e7921bab4ec56f0104057f67b30f8e730000e1d76673a6",
+    "metadata/kinect/scene_0114/0000.json": "302aee4829042bf19e77bd796916b168c9c5514f4f71adecc91e929d99546edc",
+    "metadata/kinect/scene_0115/0000.json": "1d8b2da09ef6dbfe6a12f825b432d1c7c3e0ccbd42c709121db43bd34bbb7d70",
+    "metadata/kinect/scene_0116/0000.json": "661d6de8c4b670580e2d864a89203e383efccb5dca33d517c63c3f2abbcd8ea5",
+    "metadata/kinect/scene_0117/0000.json": "5f2009c85de8aea9450efb5aa33153190fbdc65c27f334bf970daa3031496cd3",
+    "metadata/kinect/scene_0118/0000.json": "b5f27da2e06209a1a4612c561d4880610aefa21456ee6663acfe503d8c4d9097",
+    "metadata/kinect/scene_0119/0000.json": "97f6c8155b213695496dc0a6d89ad0967705c0762316e6bb96918629ece4ce91",
+    "metadata/kinect/scene_0120/0000.json": "5f25bfe62f0ddb7ea7a3c3bc5e0597106d677f67e7e7a9e5c6f9881bddb55c16",
+    "metadata/kinect/scene_0121/0000.json": "4d5e2f0ecd93912fd23df46c5e5cec53346d9f5446dca0dd224b8d991db41ee4",
+    "metadata/kinect/scene_0122/0000.json": "d90741c643c34c8d53cd7e38dae6a2a4b94fc8eef6cbc86f4177589ad004ed47",
+    "metadata/kinect/scene_0123/0000.json": "6ab419cfcfd959a7c979ff661c90303f0732fd2e40babae2e241eb0e0c7a52ba",
+    "metadata/kinect/scene_0124/0000.json": "eb6fec350df8e53b20512210e0a7de4a9d4fe79054981b9d178fcd00a194b7bc",
+    "metadata/kinect/scene_0125/0000.json": "024a9ab4926108a8f5d903048ce1f76ea8dc675b58279411c290765fc7625f03",
+    "metadata/kinect/scene_0126/0000.json": "e1d060fe2cd3d0b77d3a14c70cbee10b5d4632115b8fe6e4828077609b65aa5e",
+    "metadata/kinect/scene_0127/0000.json": "3665808594352fbbd0612033d2c501b0a0d97dd348df14ad0bda004884bf6638",
+    "metadata/kinect/scene_0128/0000.json": "173523004956a4c276915eb2d6757286dad10e5f61b6a668414ea97a49859999",
+    "metadata/kinect/scene_0129/0000.json": "b39e459b3194469906a1f77aec3a5bda46c38d6533acde6842b07b63a935e4d4",
+    "metadata/kinect/scene_0130/0000.json": "300050aa551174ed42742f495df1631a6ff77a00035087870f033088516998bc",
+    "metadata/kinect/scene_0131/0000.json": "ef179d33ec401e8dd387518a5d867f807413dc923471608659a2710c4ad213cd",
+    "metadata/kinect/scene_0132/0000.json": "684b86f862c07b95a7050028cfeb493720c482c061c310197db392929811bb09",
+    "metadata/kinect/scene_0133/0000.json": "9154a0fae34ed4c93971a4c2bfbc11a1a06688cd7ea487f931b49d5ef83c8184",
+    "metadata/kinect/scene_0134/0000.json": "8c4967117e456372b583edbb9e3fdaa08b28c2bbda4e758a822288f00fbf9579",
+    "metadata/kinect/scene_0135/0000.json": "b55ed81260721389baec31dc32108be0051d3e531e9b06e903a4446eac664e66",
+    "metadata/kinect/scene_0136/0000.json": "a791e8479d2b24063fb6ac8ca54b364e3bd22d32930dfd53714605e0f46bf7c3",
+    "metadata/kinect/scene_0137/0000.json": "2b22a48f7a24e1e67f5b5eb3a746ed1db4248b62021d13f38566324f578535ea",
+    "metadata/kinect/scene_0138/0000.json": "355699a139e08bc29dc51a2018a40b4cafafe5c2832f08aeb800c2a97cacd22c",
+    "metadata/kinect/scene_0139/0000.json": "8d97d30f8858e431ac55631e489ea26b5c6a36f85ef7e3e461eae5cb23917347",
+    "metadata/kinect/scene_0140/0000.json": "49093a0409f1bd7222108d18472d19a8c2cd93edcb2259b7f0eb4c373db200c9",
+    "metadata/kinect/scene_0141/0000.json": "202f3576304392607f03ef6bfadaa8ca587cc3ee923e2c7b4a80b4a151caa87e",
+    "metadata/kinect/scene_0142/0000.json": "b96a11225974d6a0ae30c53737faaba28012b726bb54fc2e8b78872477460e86",
+    "metadata/kinect/scene_0143/0000.json": "783fc81b7658d8ea043d3a8d5a59e6c329cf70876c2d8b93580bb2c44a17fe1d",
+    "metadata/kinect/scene_0144/0000.json": "6bf94f1059f25ea9c0d46efcc25bc91a9a814804cffa789558fb11e2ebaeb8eb",
+    "metadata/kinect/scene_0145/0000.json": "858a42367c2d1cc5bec435666f0cfed3cbb50b7ba0ee158f0461add47e882539",
+    "metadata/kinect/scene_0146/0000.json": "83a7fbb92bdf2563a70195e3144b199c60a7292ba48854fe5b5af06c3e60a3c7",
+    "metadata/kinect/scene_0147/0000.json": "54a5dce6276346bf8d50107353575a709bb6997b21395a16521903bf781a24ef",
+    "metadata/kinect/scene_0148/0000.json": "3e34ad3b24178bbaf237dd003d3bb1d6b1e5c542c0a6e6202735584c33c4d86c",
+    "metadata/kinect/scene_0149/0000.json": "ecfc71981c1d28408a4e9187d368789a4382b0ee96867f0a7563604dae9c4577",
+    "metadata/kinect/scene_0150/0000.json": "8ae6bc027c5ee10d71c462f066c7a3ac5674b9fc46279b04501e74484e68508e",
+    "metadata/kinect/scene_0151/0000.json": "e2e2593cd61dbb26c8e12cea4f74e03939c0333ac1b594caa78f081a763d5d99",
+    "metadata/kinect/scene_0152/0000.json": "12461df5824d73e381be1ee9264c91d09f681ebe037d575b859515d23925f78c",
+    "metadata/kinect/scene_0153/0000.json": "8491a8e79afca77338a59611b32c7fcc7bca6529a0b8f4d451c0682b41e4faa6",
+    "metadata/kinect/scene_0154/0000.json": "4d2bd8f2693d52120308e2307b90f6d442130ade5eb1b3cb9487e2384b12172e",
+    "metadata/kinect/scene_0155/0000.json": "acfca3f6989b8a71feaa71ae47a5cc6fe0baeeadcdce990203020f10e52453e3",
+    "metadata/kinect/scene_0156/0000.json": "838052af2514d681edab85dc1908f52bac40ef999ee6632b67d75458667e3485",
+    "metadata/kinect/scene_0157/0000.json": "1079101f2a0726b85e885eff416048a1947f05869722ee02a33b489ed5c552cd",
+    "metadata/kinect/scene_0158/0000.json": "aaa9ad6cd4eedd69a4dd08fcdc50607c1211b95d07cfa77bd2fc09a6622eb9e6",
+    "metadata/kinect/scene_0159/0000.json": "85a9bb610f766844e802444fdf2a5aaeac4683a8a701dafa281d7d3bf218de0b",
+    "metadata/kinect/scene_0160/0000.json": "97386b68309e98e2526967a5d6aa2d16703805afd946a416ab43729005c1880f",
+    "metadata/kinect/scene_0161/0000.json": "fb7207648c02b7690b041f12216d5a5d2fe694efd4633355ad989ec0967520a1",
+    "metadata/kinect/scene_0162/0000.json": "2530f31a1db275909aada1d243b2dd1168f1b4bf7ed22afb508969af43538012",
+    "metadata/kinect/scene_0163/0000.json": "2a4aa37e1ef87833f836b4d694cc32c91e43d1c3d06887f91665d1671c60a7a3",
+    "metadata/kinect/scene_0164/0000.json": "0ad644994b5a72db888ab1c07a6f5b9d449f0d5f7163bbc9c96b5a56e86b95bc",
+    "metadata/kinect/scene_0165/0000.json": "3d8ae8c2619d3d40f182806f12ac41d8b7ecdffb1478ca5042269ca48862043f",
+    "metadata/kinect/scene_0166/0000.json": "af2b78c847b4ccecbc4b8a9fe0372ad2884e9c21c69db0288977f149f9e96a08",
+    "metadata/kinect/scene_0167/0000.json": "1ed23a68d659cfabb04207153482eb01263857bd645e921c8a934100902a8548",
+    "metadata/kinect/scene_0168/0000.json": "f8bc71cdae720879bb3b7b982a7cf6cf162f16f2b4a26644d0d5d8685f4d0a2c",
+    "metadata/kinect/scene_0169/0000.json": "2ba184837fe806bac11029fb9ff1e2c8df25862200ae49871730b70e2080b56e",
+    "metadata/kinect/scene_0170/0000.json": "f17be6db504afb183da34eb0de0fd1aca50fd1ca0a9622021b02859cbc7a5a0d",
+    "metadata/kinect/scene_0171/0000.json": "c1f31f8991376883e457fb36680fd4bcdb2e5e330eae0ca4cdbe334b6b174093",
+    "metadata/kinect/scene_0172/0000.json": "db24c5d3b9da0027efe096df6e070344c9c27796f97861392859b7ba904a28bc",
+    "metadata/kinect/scene_0173/0000.json": "605b97262b28417c536c5dc3dde511a4815a6c7c25ccb6466bd17a453bafdb52",
+    "metadata/kinect/scene_0174/0000.json": "86070263214b48a0d52f6721513e1e985cd6c6284c4869e9b220fdcf3fb7d8c9",
+    "metadata/kinect/scene_0175/0000.json": "71b06003549c40e0818e293cef2504e6e2fdfd715ae807b48f5a3243d7f0dba9",
+    "metadata/kinect/scene_0176/0000.json": "80361e071b39ef964efca59eb82f9b7e43d41c82769be1bf17738d7a783b58b8",
+    "metadata/kinect/scene_0177/0000.json": "f777b0a0e1a7d4d78be9cf3721de304117be44f01a9b4de144301fd1a498505a",
+    "metadata/kinect/scene_0178/0000.json": "56c2debd968a0a072299efa29f4bc4e455f8b3742096cbaeb3c2f4106772bce8",
+    "metadata/kinect/scene_0179/0000.json": "961c1c2271870782520f9167397ba67c38eff312c742d13664e2436059fcffaa",
+    "metadata/kinect/scene_0180/0000.json": "01c9e78afe76ee9dbbb4a0812bfa9db3be589faad22d1e9668927c66583770eb",
+    "metadata/kinect/scene_0181/0000.json": "9e5d4779ee6a04fcc91a727f69193b48a6e27093d3e10f29481a3fd665abb331",
+    "metadata/kinect/scene_0182/0000.json": "10a75889e794146ea91549df1b64ed120a615774b54e558c3c7123d6b43b0699",
+    "metadata/kinect/scene_0183/0000.json": "2dad09989d25b395a7c025604dfd70afd80ec564562e43ca7a470a73896fc8bb",
+    "metadata/kinect/scene_0184/0000.json": "d0c65ca5504a92f973062b5ac740f6544635794e6f79e2ab58713ffbe56ff585",
+    "metadata/kinect/scene_0185/0000.json": "1de3384ee9faaf049befbfe3ed8d5b29e4b76599649ba0438578290f7360aff6",
+    "metadata/kinect/scene_0186/0000.json": "77a22130e47000042fa1f0e932f181a6d4510a303bd02e079c8578d371fa3d92",
+    "metadata/kinect/scene_0187/0000.json": "54dda47a43021e8e5dbeb187621da884227a1f25d03d067d9fe19dc29735f032",
+    "metadata/kinect/scene_0188/0000.json": "3919b6060cb15df2462c8824888455f01b2c296157ee714b17cd3c4da7b3bff7",
+    "metadata/kinect/scene_0189/0000.json": "0f4ddb936e3b6e9fcd8afd98c34574cac86b2a64c65ddff19d36d41e7549eac8",
+    "scenes/scene_0100/kinect/rgb/0000.png": "5865daedf0d654f54309cdfaeb5369b88bfbad3d9e4f948c3a14a064763a7d89",
+    "scenes/scene_0100/kinect/sam2_masks/0000/11.png": "ca697527058bf7b5385f3bb26b11929841dc82b19ec4feab2780cbd4f0599b16",
+    "scenes/scene_0100/kinect/sam2_masks/0000/20.png": "0174d67624053d7abbaec03b03ee6b1497f82b35911b2fa1597c026acc5991ca",
+    "scenes/scene_0100/kinect/sam2_masks/0000/41.png": "3b838f847035c3ff74f4b24a30cb0e437547ac403ee2fd3e64a40861841eb9d9",
+    "scenes/scene_0100/kinect/sam2_masks/0000/48.png": "a8c2da6b76826b206ee170f29797f4368afd3dc4db3b7fa4d28dabbccdc49ff6",
+    "scenes/scene_0100/kinect/sam2_masks/0000/52.png": "d2b5ca0ccce876c12ab4f63a417c42519e550e51eabaeb4cd99a50a68bd2fa0b",
+    "scenes/scene_0100/kinect/sam2_masks/0000/58.png": "ac90a57320f86908ec162af8e5af6e3cb4cb133134ffce0597176cda0fa79a03",
+    "scenes/scene_0100/kinect/sam2_masks/0000/62.png": "c6b038f8051ccfb6a86a205300e9867e4c3a22a836b7a7f42e8dc20d6143f662",
+    "scenes/scene_0100/kinect/sam2_masks/0000/9.png": "1a2a9bd9b60afac2d9bb892fd962b5363120393a2beaccc2eb6dda5b86ade269",
+    "scenes/scene_0101/kinect/rgb/0000.png": "f3c4dcef65d4678090371c38d6564f1b84e3bf76d1aa49148734f3914d48ddfd",
+    "scenes/scene_0101/kinect/sam2_masks/0000/11.png": "de9aa183040c5ac0d76584c700f334092b88d30d5293712de4287e694447a07f",
+    "scenes/scene_0101/kinect/sam2_masks/0000/20.png": "971cf2223350d9bcb5b1797316414dc16fbbf899e6179f0ba42a0724d9160adc",
+    "scenes/scene_0101/kinect/sam2_masks/0000/41.png": "967a3e288177d4f145d020a0d033ade5ff6b23824642260d4e92ace23fdf24ed",
+    "scenes/scene_0101/kinect/sam2_masks/0000/48.png": "e0cc7f1540163441b72574054129ecc9ea48f50cd1d6984a9a74641b6497fa31",
+    "scenes/scene_0101/kinect/sam2_masks/0000/52.png": "7432579bd1e636686ae016f95b1e3d1bc3628f1397a4572c5094ef929049e994",
+    "scenes/scene_0101/kinect/sam2_masks/0000/58.png": "9dbf982579eabb7581a60232dad90c2c3bcf4d8b7f40a9cceefdcb63c38e9907",
+    "scenes/scene_0101/kinect/sam2_masks/0000/62.png": "74d70ad6d4b78e6b425f1c9e77946fa2e1f380f2f90eb7a77668336c624d45c5",
+    "scenes/scene_0101/kinect/sam2_masks/0000/9.png": "5eafbca6e2378c8ceb2342b79dcc3c7b7c171598b2ada5429b0349ea907b4499",
+    "scenes/scene_0102/kinect/rgb/0000.png": "7932c7e1b4cdba852f2027743414ef696d038d0f39accd46d51ec7915c0eb802",
+    "scenes/scene_0102/kinect/sam2_masks/0000/11.png": "abe8bec96cb2e6d6ede7d7bc3d0a882065b645e120622b353b9964495b9d3564",
+    "scenes/scene_0102/kinect/sam2_masks/0000/20.png": "eec22d6332b5f02b67e4c9ea112c5f188a9e467bfecd0f08ea427510648c2b24",
+    "scenes/scene_0102/kinect/sam2_masks/0000/29.png": "951635c2a58703112e5c7e1a04fea5a3a630b1e5c2a467af2b6ebb93867adc96",
+    "scenes/scene_0102/kinect/sam2_masks/0000/41.png": "09299c5be98a5e37de3c984b4ffdfea6dba482e4cd8037b9fb296fdf954dffa3",
+    "scenes/scene_0102/kinect/sam2_masks/0000/48.png": "314f67eee139e510ac344bb813cfe2e5fc77547c293c97f71345bbfa7556feb5",
+    "scenes/scene_0102/kinect/sam2_masks/0000/52.png": "3ea529d6173b487506cbd541993b2e2f94e0811dc661bc65ed7e4465cb0983a0",
+    "scenes/scene_0102/kinect/sam2_masks/0000/9.png": "7e49ea1c1f8a390d109d63230c2b352af093d7835d7d12863a4fcb01234ce03e",
+    "scenes/scene_0103/kinect/rgb/0000.png": "2f616dec3fa1be2c6f8379cefef78af493618a37c60633f7f4b69cfd038e5a3e",
+    "scenes/scene_0103/kinect/sam2_masks/0000/17.png": "12e385143b732da62bec5e2e724f3b5e9c93b4afaa4fed60fe1ab0f1aec95386",
+    "scenes/scene_0103/kinect/sam2_masks/0000/18.png": "c1b5cca2b41ef7a2ffbadee2951bf63217cae18428c2264ee1c4dcc6ea1355d1",
+    "scenes/scene_0103/kinect/sam2_masks/0000/21.png": "61563478bce833321b151f86a9e302ed61e4d59b7a3c39c83042f2f468b05f9f",
+    "scenes/scene_0103/kinect/sam2_masks/0000/60.png": "ba993ca10f2a446d8bb59d5fcfa8cbca00fd6e4fd3c7a2a4df08131661c63396",
+    "scenes/scene_0103/kinect/sam2_masks/0000/63.png": "c4d6662b1f72ef662192f665c66dabe9b4db5d557269b635293ffb9842cb4b97",
+    "scenes/scene_0103/kinect/sam2_masks/0000/7.png": "e29faf66775772d8a03bfdc7584af0126c2cb96af35d3f69287af689f64c5f9a",
+    "scenes/scene_0104/kinect/rgb/0000.png": "ecd4e72c6571be769b7d80e8c5882d1ce5768ced0e54508e9286ceebe4164845",
+    "scenes/scene_0104/kinect/sam2_masks/0000/14.png": "fccb7c565e05ce75374de7a8477e0453aa83e2f1b3cba2782ef3d3c453c2278c",
+    "scenes/scene_0104/kinect/sam2_masks/0000/17.png": "c9e5f7d7ab49770cd3a6191fd5f656f1375b06b47b0637456b85127ceb6163dd",
+    "scenes/scene_0104/kinect/sam2_masks/0000/18.png": "25b8e1a25e5e88299f37b7d7fcd7b3405c33a87d845ea282801cdc44ac588d37",
+    "scenes/scene_0104/kinect/sam2_masks/0000/21.png": "510ecbdca4ed80bb920b98aefb63921057b8a37b8591e6d0741bc73fefe005c5",
+    "scenes/scene_0104/kinect/sam2_masks/0000/27.png": "54916f8b63a474f9df399f8887450d93801e974fb172fc174aca08da6d364fb5",
+    "scenes/scene_0104/kinect/sam2_masks/0000/63.png": "7c4bed2da018803ddb51332ecf7489777b76c3d158093396349a1bcc17dc6b2c",
+    "scenes/scene_0104/kinect/sam2_masks/0000/66.png": "06d2676a06ea55359270c85a3097aa95211c12882cb70dd20de361d19a71f002",
+    "scenes/scene_0104/kinect/sam2_masks/0000/7.png": "d06762a1c2ebc4903d1c4dba3fa623f7e417f4cf7cfb28bfb669c1667d4de212",
+    "scenes/scene_0105/kinect/rgb/0000.png": "4649911885a9fa1eeadf38618fd7dc1611402b842e921a1107043123cab9bcc9",
+    "scenes/scene_0105/kinect/sam2_masks/0000/14.png": "fd83e3ed5d895ecb23adec0ba7f5d3aa1112bb52509750c22a2157117cb94865",
+    "scenes/scene_0105/kinect/sam2_masks/0000/17.png": "e74dd466adb8e7151d35b8ac452645a087f9d93a43e55aafa12913e80cd24a0a",
+    "scenes/scene_0105/kinect/sam2_masks/0000/18.png": "b4278f9348cf21018af7af91e55a3540e494321e9cb07784e1a415bb8389d375",
+    "scenes/scene_0105/kinect/sam2_masks/0000/21.png": "5212876a5c3d49e5d0eea73ba12900ce339fb18db2b34eb350fb6922f7acdc6d",
+    "scenes/scene_0105/kinect/sam2_masks/0000/60.png": "ef2dbbb17a2fb7c82f935d6d79297ba79544fcaa8477144e068ff53e697758ae",
+    "scenes/scene_0105/kinect/sam2_masks/0000/63.png": "e8c10085168382e1841940348e7fefff79deaefc802cc5d889213729ba952a5e",
+    "scenes/scene_0105/kinect/sam2_masks/0000/66.png": "3a47ee0281eae54811395eca6dd7b22abab830e72560c70b0616ba0fb00913f5",
+    "scenes/scene_0105/kinect/sam2_masks/0000/7.png": "4ef1b18e80802f10d35cf9ba0626dd59f59f90489794f8227ee6bbbe933cd5b3",
+    "scenes/scene_0106/kinect/rgb/0000.png": "f5a2cea4df38017e7310d6453e7cad019606cb40f875e980078c9f9c3fd5a2c8",
+    "scenes/scene_0106/kinect/sam2_masks/0000/0.png": "5fe00a625027a39ee32e000ef56b2b3cfa634cebf0c8c2345d9cf54c47554fd0",
+    "scenes/scene_0106/kinect/sam2_masks/0000/2.png": "b33f3dddabab0f5f50eb2448c4b23c912587b15a58ff155c41613c3094c57ca6",
+    "scenes/scene_0106/kinect/sam2_masks/0000/22.png": "38a3a0ee008075be400772dfe8e38900f6917b5d1045e89934a4f431ccace5ce",
+    "scenes/scene_0106/kinect/sam2_masks/0000/26.png": "0f78717e106113c9f90e04cc2bf48794fbe0db61eb205275c03bd707b38a1b38",
+    "scenes/scene_0106/kinect/sam2_masks/0000/38.png": "8dec896e74f2a8b60877fadba20dcf8e8b763560c3eb060343b4d1b78e15b619",
+    "scenes/scene_0106/kinect/sam2_masks/0000/5.png": "9ed5bbff3a48a11cc43ea6f2081bbfabfca5072e2017fa6211c1cec026b9a313",
+    "scenes/scene_0106/kinect/sam2_masks/0000/51.png": "72cf4edfbd5b8ddb56b177096eca85c1b6f5c8aea5445f926f48fb43e5c9b1dd",
+    "scenes/scene_0106/kinect/sam2_masks/0000/61.png": "ce82632e8e192c8f9aec80e28a92ec8b9bde26df3c59133dc8c72c7e6a8a28ed",
+    "scenes/scene_0106/kinect/sam2_masks/0000/8.png": "6914164e07e33fe2549718a141b606f0faa6864a5e72a05e2197758e102f9885",
+    "scenes/scene_0107/kinect/rgb/0000.png": "ba36b6dc930fca4e1d600b753fe56fd5f352ba53d57dcd3f4cc95fd654bb6de7",
+    "scenes/scene_0107/kinect/sam2_masks/0000/2.png": "5b43cd9f23f88720172b694b8b8991920b67d9ee2e8ec4f384dce4083e8885f7",
+    "scenes/scene_0107/kinect/sam2_masks/0000/22.png": "725f9aa51048c1c96db8daf3536a12d07e3c7efebbe743fb5ad62885558861de",
+    "scenes/scene_0107/kinect/sam2_masks/0000/26.png": "c60b1b769672d18d51c4878a62ffb8e71a657d30e7c6e1d45e9f23aebdbd3e1a",
+    "scenes/scene_0107/kinect/sam2_masks/0000/38.png": "f6b117053cdf876ebf8fff9959b7e2360e09008de3ec75cd99c22e7c38fddc44",
+    "scenes/scene_0107/kinect/sam2_masks/0000/5.png": "7e4604889ace1f039269776bac7bd7e3940f6a8288f82a8839bdd29098c46127",
+    "scenes/scene_0107/kinect/sam2_masks/0000/8.png": "6680dc80cbc30abf7dd31e5505f117a1923db456d23a270701b74d4f7687fdcc",
+    "scenes/scene_0108/kinect/rgb/0000.png": "ca4252172ff111b4a815f8a59b6a2991ee40d19d516552e30782e189e39184bf",
+    "scenes/scene_0108/kinect/sam2_masks/0000/2.png": "c0d753917c005cb8afad1c600508d0623a82791637a580e3e63c6f34c75f1bba",
+    "scenes/scene_0108/kinect/sam2_masks/0000/22.png": "fe0446db017b2ba68ce71d3c31c8121c3ab78a6dd8e6f61b4b61094538f331b6",
+    "scenes/scene_0108/kinect/sam2_masks/0000/26.png": "56d17975e09b807de101c7329ab28466118d3f0f98b37baab2c7c15d8111a7d2",
+    "scenes/scene_0108/kinect/sam2_masks/0000/5.png": "5e4ee2620fd268f29cbe77ab7caf36d2d0eecfda0c5864b3cf2bd1f01e7a1bde",
+    "scenes/scene_0108/kinect/sam2_masks/0000/51.png": "46c7f7d4cc7f4914ec15fd8f2d953f4bfeaee408beccb77fd92f5428a1785b9b",
+    "scenes/scene_0108/kinect/sam2_masks/0000/8.png": "6fe1016a3c81002c97b1fef95aee30b85351dabd8d16fada6df80cb579fff62a",
+    "scenes/scene_0109/kinect/rgb/0000.png": "955e5cc6d182948148d46c6e40718c4ee7d0d8cd3b4a145141cbb0162495a6ae",
+    "scenes/scene_0109/kinect/sam2_masks/0000/0.png": "b6f11363e5cf1200df822e1d178e9e42878c59fe207089b480fbb3c91cfd929d",
+    "scenes/scene_0109/kinect/sam2_masks/0000/11.png": "0f38710f91560d07ee35bc3b87d57f76b455aff1e4b5dafc8c5cf218294211d3",
+    "scenes/scene_0109/kinect/sam2_masks/0000/38.png": "79219c5f88697b3d56bee617dfb53cc655480ca2251e62eb2cf84a51a5a17409",
+    "scenes/scene_0109/kinect/sam2_masks/0000/41.png": "506b5923d7879186eb3b3b7b2640dd564589a3ca4ed14ec8b38c5fe7e207c728",
+    "scenes/scene_0109/kinect/sam2_masks/0000/48.png": "a16d23240d1a332d80beeafedb06bc8cbfc08750190540f34b90d80aae0a9f18",
+    "scenes/scene_0109/kinect/sam2_masks/0000/52.png": "3bbd3616ecf84856ad7976744069bfe5aa4122b3806a662f0f389a03270aa879",
+    "scenes/scene_0109/kinect/sam2_masks/0000/58.png": "cddf0ec965e9e65edc91fc6e2f6db6065b8b86093dd54e6676cb187a14f57bcc",
+    "scenes/scene_0109/kinect/sam2_masks/0000/9.png": "bf49d9e158f924c432792b03fb2a5010ef4bf404809f0d4cb8be39aefe81a755",
+    "scenes/scene_0110/kinect/rgb/0000.png": "338ebfce6ef15b6b58d99c3b74be62a26e5f90f3c6dfdbee43d4d88902add1b1",
+    "scenes/scene_0110/kinect/sam2_masks/0000/11.png": "388c61164ce1bad873d7753e27b365a6a8e26eca65796f46086272761ca4a6d9",
+    "scenes/scene_0110/kinect/sam2_masks/0000/14.png": "93b259c2b4b170951ab5bf13702ddea067c7fe5461e98cdb2d71c2f55b807e84",
+    "scenes/scene_0110/kinect/sam2_masks/0000/38.png": "6d9ab4f09c8a72f477f6ac6196c53fc466f06c1abc559d22a669ae9394eb870b",
+    "scenes/scene_0110/kinect/sam2_masks/0000/41.png": "acc5c319295eed1f28c647a856050cff344fc64b028e2d59a23880b368eb234c",
+    "scenes/scene_0110/kinect/sam2_masks/0000/48.png": "bfa671831132d06fa998520e95ae838487866de7c15d72851de42665685cc4f2",
+    "scenes/scene_0110/kinect/sam2_masks/0000/52.png": "de8467c81ad4bb177fa421f280b18882a4da68e556cb37efb351bd759d7e7493",
+    "scenes/scene_0110/kinect/sam2_masks/0000/58.png": "941a1b30af00a386e566ed4426eddfa6613638569e5cb30bd109fae546b5efcd",
+    "scenes/scene_0110/kinect/sam2_masks/0000/9.png": "9c83d871ca44d0d81a6f5bdf5b0c78fa8e115ea89f4eba101b7521c12facea04",
+    "scenes/scene_0111/kinect/rgb/0000.png": "8bdcb544e89d1208fc4dfa4f59feb6c5944be527f6e6c9323d23660773e39903",
+    "scenes/scene_0111/kinect/sam2_masks/0000/11.png": "e165570c696d9360f05bca7cbea383b4538eb0458402e399e94cba0d642f62d7",
+    "scenes/scene_0111/kinect/sam2_masks/0000/14.png": "a241540f18e0975260243da6d4cae287efab9f59d8efad94d7904b451a084c86",
+    "scenes/scene_0111/kinect/sam2_masks/0000/38.png": "6bdf6a0060b9a25de77f21a18295d86a086033f40ff8872cf70053e7db41986a",
+    "scenes/scene_0111/kinect/sam2_masks/0000/41.png": "28c211738ed2411b4a15f9f6565e9644dcb40cc384c0ea7bf4f953e776eb507c",
+    "scenes/scene_0111/kinect/sam2_masks/0000/48.png": "9374ea07f18847e5289ea432b4a84c8e5bfe76ab6fc882451110003e67e35733",
+    "scenes/scene_0111/kinect/sam2_masks/0000/52.png": "8483a2f5d2159711319023bd536473feb7a47cf6b40e57c65fad08822f2dddf5",
+    "scenes/scene_0111/kinect/sam2_masks/0000/9.png": "7610dce4de249f08b072f066764937a7849ec8fef95690d31bf30bca146c58d5",
+    "scenes/scene_0112/kinect/rgb/0000.png": "1e0153583b431b3f4775b78aa7df5c26bd2c3242f2fae50ea6e0806affd90c0c",
+    "scenes/scene_0112/kinect/sam2_masks/0000/18.png": "611efabfcaafd777091ae8bd5b078fc94d438d20bd1ee84e2e89a097f37e157b",
+    "scenes/scene_0112/kinect/sam2_masks/0000/2.png": "48b92d335b40c0f775ce407ca49d8176db72d6d1a86a064914e3bc18e634469f",
+    "scenes/scene_0112/kinect/sam2_masks/0000/21.png": "55ab88340ee9bc49bed43bbe3be7b90d54269d080793e412d15ce7c0ff11d9a5",
+    "scenes/scene_0112/kinect/sam2_masks/0000/22.png": "d5c12823d64f565cf7a3a1ff55607f7d1091ddb627b7ec3e7924a97ead89fcf7",
+    "scenes/scene_0112/kinect/sam2_masks/0000/29.png": "50231fbb6de698b754a86417b955e9c3e1e212371f80a4bdcf07c56c0365a3f6",
+    "scenes/scene_0112/kinect/sam2_masks/0000/5.png": "341fbe3ac2aa410f2eacefa62879a726487279bc8cf0a57fab3f646f9b7d1632",
+    "scenes/scene_0112/kinect/sam2_masks/0000/60.png": "2e867d2b7041006498045d951032cc1ea272b5443bb75b1650390fe06d4489e2",
+    "scenes/scene_0112/kinect/sam2_masks/0000/7.png": "757496ebfff6b46e5bafa5c80fc16aa184c620fe97e874f282d4df22663eaf99",
+    "scenes/scene_0112/kinect/sam2_masks/0000/8.png": "6c4655ef84954f6719f8ea7551dd15508942543543872e7745b3a9053d6f1608",
+    "scenes/scene_0113/kinect/rgb/0000.png": "a1d0c55116d38874407254e069fc48a3e4f4011f579605b235f2beccb427ad34",
+    "scenes/scene_0113/kinect/sam2_masks/0000/2.png": "ba03f7671a354674211fb1f3fee2c47040366930fd74f88c1e3304b17fea8186",
+    "scenes/scene_0113/kinect/sam2_masks/0000/21.png": "b053487a13bf686a580909387df9a1d64c981f65ba145d8690ab84243d09726f",
+    "scenes/scene_0113/kinect/sam2_masks/0000/22.png": "ecbd8a82d60992308467cfdc20c82872e4790a9f4c2e46d9729d7af64d8c1a35",
+    "scenes/scene_0113/kinect/sam2_masks/0000/29.png": "26830670004b2daf18cc4489496603921bc1f5e89547a427d609e6f7329271d0",
+    "scenes/scene_0113/kinect/sam2_masks/0000/5.png": "509f0efb590b5b0f6c036a3355e8fd6136f1fe18564473253d8a01dc3358d0af",
+    "scenes/scene_0113/kinect/sam2_masks/0000/60.png": "6dde50e2fc2b84a71f360b2d8fcfa7489b4bf577401ee0ba9562cfa824a77328",
+    "scenes/scene_0113/kinect/sam2_masks/0000/61.png": "c00ea14c82fe8bea68665b06e3bf1e81a1bcdc21f9531b022693d4e0f8ad314c",
+    "scenes/scene_0113/kinect/sam2_masks/0000/7.png": "c3b15ca77695b2be8cebbb2de847e2d7784baa583a9600b8e3954e9a49a51872",
+    "scenes/scene_0114/kinect/rgb/0000.png": "57c108b6e001c9e9a5874e7e88c95c6a7e8f0db622053e4a87c0f72cd181dfc2",
+    "scenes/scene_0114/kinect/sam2_masks/0000/18.png": "2cf6d5389e20ce85537b98db91b6b5a56d2ab78c42c43c2da7d8a895435d7d52",
+    "scenes/scene_0114/kinect/sam2_masks/0000/2.png": "32e0cde3bc951736563a775f16a82d5b282573021a71beb6a5edbfdf39b2cd9e",
+    "scenes/scene_0114/kinect/sam2_masks/0000/21.png": "f8624f1c16f80ea1933160c7d2f125ac8b0448907584059effbb96470a6dc927",
+    "scenes/scene_0114/kinect/sam2_masks/0000/22.png": "b0fa64b788d0497514e11b244a637b45a8241fab7c9a31f259f241fdc993768b",
+    "scenes/scene_0114/kinect/sam2_masks/0000/29.png": "73676c589b29c1dc8e06d64db6d7c73149f861c58996a8c8970222e4ccdcb4ac",
+    "scenes/scene_0114/kinect/sam2_masks/0000/5.png": "4cfd7f09b4607a51444ec59d6addfa81f509483425f790394ad35028184e8461",
+    "scenes/scene_0114/kinect/sam2_masks/0000/61.png": "6f2a11be549956733a509df49159ad2c2e1bd5723141199c32f3545e483b1798",
+    "scenes/scene_0114/kinect/sam2_masks/0000/7.png": "1b26f651c9a369e32a204a4105716c02c2811712f00925a598f3a36484fdccfd",
+    "scenes/scene_0114/kinect/sam2_masks/0000/8.png": "ce2fab80320f10ea7ad95aca3800e24b2d91a8bddaca3de1d9ccc75b21e66999",
+    "scenes/scene_0115/kinect/rgb/0000.png": "dcd409235c24857c588045c8787ff3093997ae33365d07dfd756b48ecb71703f",
+    "scenes/scene_0115/kinect/sam2_masks/0000/17.png": "470fa2bc964f6dbc0fca9c0155e7b4ea8251ee2c9e6daed2abb90c37339b842f",
+    "scenes/scene_0115/kinect/sam2_masks/0000/20.png": "d0b21aadd0ac963bb9b568c4661b8c069ec5e99205e867f6e2d257ec82dcb95b",
+    "scenes/scene_0115/kinect/sam2_masks/0000/26.png": "6ce6acf1526d1e03fc8c27207dd0c484bf92555ecd9874c9694a4993c950e473",
+    "scenes/scene_0115/kinect/sam2_masks/0000/30.png": "c7e4de9e58aa36e11475cdb83dafcd211af4cbfa20636e597e2424b6fd40c5c7",
+    "scenes/scene_0115/kinect/sam2_masks/0000/62.png": "a4a61d9038be436d24984da5fdef3dc53264eb064f63d57615ec1d6604d50bd3",
+    "scenes/scene_0115/kinect/sam2_masks/0000/66.png": "a26b2ae9c7f1c6966d72e3f9c520e9985f71a2fab265d348220aee9871d4afd8",
+    "scenes/scene_0116/kinect/rgb/0000.png": "685b8f2056721cd47508592ca22b049d98d1e366f1e23e66cab9ce88bc10ff13",
+    "scenes/scene_0116/kinect/sam2_masks/0000/14.png": "4d6dac644812a8f488e134d5163ec791fd17ee8ca99949588913f018176f59b4",
+    "scenes/scene_0116/kinect/sam2_masks/0000/22.png": "65bf665cb7ce1810c5f9941e0f34993b83a7b22314cf938da67bba27d67be806",
+    "scenes/scene_0116/kinect/sam2_masks/0000/38.png": "675c5118d8eab926204f5ab6acacb65ddfcceec6e29a2c395ea42b4eec7452c9",
+    "scenes/scene_0116/kinect/sam2_masks/0000/48.png": "7ef2ff11e4adb17c11ced8c10058c54c4902216dece8913c50a7b2e44a8ec860",
+    "scenes/scene_0116/kinect/sam2_masks/0000/61.png": "5855d0d9451db0c2550c197b0c51fd008c53aaef7470ec082d20d30bc7a88135",
+    "scenes/scene_0116/kinect/sam2_masks/0000/62.png": "7f936f33eb4566fac6f9217081ac84da3d524e9dc19888ab0223109d9a9d800e",
+    "scenes/scene_0116/kinect/sam2_masks/0000/66.png": "4d1c94409883fff27fa5ed7611a35008dbe0987c125f6cea6fc35806edbf4b30",
+    "scenes/scene_0117/kinect/rgb/0000.png": "6d1ae92b9c393dfff33c796ce49de326f125abca4d6cd1b2296adf09dd067343",
+    "scenes/scene_0117/kinect/sam2_masks/0000/17.png": "fc0dbcf424aea68bc5d86f68bd14e0f43c51ac7f19bdf8f137e7208e4845005e",
+    "scenes/scene_0117/kinect/sam2_masks/0000/20.png": "8c192e5ab1735811468c6b977255c3748e7a47011087d616788b7aee077fe2b2",
+    "scenes/scene_0117/kinect/sam2_masks/0000/26.png": "c05b7c06edaac428a138a0af6413132efffedb220c27872c72eb1f9f4a3bb168",
+    "scenes/scene_0117/kinect/sam2_masks/0000/30.png": "b89f19cdceb7dbc3381ee23b4c2721f6d8e1dd685dfe9455c970f1cff267fedd",
+    "scenes/scene_0117/kinect/sam2_masks/0000/51.png": "c2bd9da7dec2d7448838c1f0615cbd48da0f9af5b1556a47c42c2ec33647e211",
+    "scenes/scene_0117/kinect/sam2_masks/0000/62.png": "1cc36e01715739b68a7a40e83324523916bc4a4ccb53f9562123d92a8e36cea8",
+    "scenes/scene_0117/kinect/sam2_masks/0000/63.png": "bb0639289c26e9e9554d98dcf1ef6cf46913d3586b93694cc5b4d6cd6a8bca64",
+    "scenes/scene_0117/kinect/sam2_masks/0000/66.png": "4cb9f50f056ec37037d543a77d726ec108c084aa696b3225f9aa155d7cbfd6e5",
+    "scenes/scene_0118/kinect/rgb/0000.png": "21b663826d18e524d821e41ebfa9d763d6c4e244b5262b970d69f3faf0fb83c1",
+    "scenes/scene_0118/kinect/sam2_masks/0000/11.png": "be6ebfba5d6fa9b3e2c4d43a9b30fa2c4276daf516f0fafa722dc1b53d89522a",
+    "scenes/scene_0118/kinect/sam2_masks/0000/2.png": "17632ee21cd3a5c5640ea5c8b3df1dbccf4ff27d86e362626f640780829d5f22",
+    "scenes/scene_0118/kinect/sam2_masks/0000/27.png": "18d053f34910e7ee8cf729237efff9a4df32540889572961c553fefa6267fbef",
+    "scenes/scene_0118/kinect/sam2_masks/0000/52.png": "308f70ffbfd7dc57df5d7936be9bdd959657f2efaf235208ccf5bed2e6e7ef87",
+    "scenes/scene_0118/kinect/sam2_masks/0000/58.png": "86fb7f84a0e215b6de279de38c1f95bdb16e793a0effabb571fc9b93a67581f0",
+    "scenes/scene_0118/kinect/sam2_masks/0000/60.png": "5a26d0360cf8a7a114a98904937143af82ad0057f9601006bc88c1bec995f757",
+    "scenes/scene_0118/kinect/sam2_masks/0000/63.png": "6e9e8f4bdb905e0c6518de8c35b4d6422d137bf8f6b597ee6419fd758c9ee456",
+    "scenes/scene_0118/kinect/sam2_masks/0000/8.png": "8dd923bb360f154d4bf7af1277e9d3bcb83ec60b3ee2ccc8a759bc303eeab35a",
+    "scenes/scene_0119/kinect/rgb/0000.png": "e604e3c70ef83337cd246beedcf08981810b2bec5d1036b2d4e8dada0d456147",
+    "scenes/scene_0119/kinect/sam2_masks/0000/11.png": "d970be950a51bd808d57d2503c79766ff866d970b1ccee11ed59ab8ff5355afe",
+    "scenes/scene_0119/kinect/sam2_masks/0000/2.png": "6b2a1b2b6d9af70141b6a6e58704f5641756b760aae44e152f30c6c9ab65983b",
+    "scenes/scene_0119/kinect/sam2_masks/0000/27.png": "ae671cb2ded067af908534eedb821501725bd761fc30a99a250c66bb32640183",
+    "scenes/scene_0119/kinect/sam2_masks/0000/58.png": "58410bd7a6acad020680b6e3e986541d20d536ff032611648debc9696751cb30",
+    "scenes/scene_0119/kinect/sam2_masks/0000/60.png": "ae3fbf833f973d29ae9438442a715ad6d7ac54f9f9c3affe848df6d2a966ffc6",
+    "scenes/scene_0119/kinect/sam2_masks/0000/63.png": "ee903c6357216c98a1f46753e01d29e39d4b263073bcd67870940272f5432fc1",
+    "scenes/scene_0119/kinect/sam2_masks/0000/8.png": "202a9470c838fd8ee35b181c1d4df1860840feeb23979c9a116d30c5a4b5538b",
+    "scenes/scene_0120/kinect/rgb/0000.png": "4f8b4431ec5d908dbd9f71bac72b0850afcbeb0d5e8f86a4198b019f022be9d2",
+    "scenes/scene_0120/kinect/sam2_masks/0000/11.png": "3ee6723ddeae0d4fb56ebc72e58d390b5418b52e5f7efcd23dae4a02b180b8a3",
+    "scenes/scene_0120/kinect/sam2_masks/0000/2.png": "8a0b6eab6ea725dfdc7e58c9c64f4e5c6a9ece9b4b0d3bed33925951458df183",
+    "scenes/scene_0120/kinect/sam2_masks/0000/51.png": "b43dc72aba9695617cfb1da0e6d254da005a0824e5621e1d6633686b1424f98e",
+    "scenes/scene_0120/kinect/sam2_masks/0000/52.png": "595129d6c4c1332055daafbc6ebcc75c6a0ea0ea973fa6db9c565d386dcbcd9f",
+    "scenes/scene_0120/kinect/sam2_masks/0000/60.png": "55cb1a6fd82545e767d1eb1098ebfd70c9793fff041ba4253a896105fbe6132f",
+    "scenes/scene_0120/kinect/sam2_masks/0000/63.png": "9a37f4c1d610614554ce6b4a9a349775d7a4be4db67ba874aadb64a327ba1d03",
+    "scenes/scene_0120/kinect/sam2_masks/0000/8.png": "f5483e98d48b0c3b9e7d3130ec4b6986342fb870eed4fb338b289e1f1937cba5",
+    "scenes/scene_0121/kinect/rgb/0000.png": "e61b1d3820c26178a40ad122da3aaa3ebf398ae06b6adf91a505fba1b4e165d1",
+    "scenes/scene_0121/kinect/sam2_masks/0000/11.png": "05c616b737befad9dd3d8b6b2d3ac315f6c9678c276066464ef8478be307a519",
+    "scenes/scene_0121/kinect/sam2_masks/0000/2.png": "1ee0ff9c6d20f30000ddc7a7e8256a39f1ec778285f8984f819459bc04a39a27",
+    "scenes/scene_0121/kinect/sam2_masks/0000/52.png": "cd35dc3698066469f490f215c3ca5b33c02c57f6d4b4891d78e86d73c286ed47",
+    "scenes/scene_0121/kinect/sam2_masks/0000/58.png": "16414c48e7dc914742f68c151835be1430b2954889086f2d7a29bd24c0d4ff31",
+    "scenes/scene_0121/kinect/sam2_masks/0000/60.png": "ef5434632d4f071c47a617d34ea86a3ec82141ececa33a730e061d66c54d42d7",
+    "scenes/scene_0121/kinect/sam2_masks/0000/63.png": "4fa24aa078057900a0ad2f89a27cc266b18f0c3f2290f1b8f8d59636e43e9c3c",
+    "scenes/scene_0121/kinect/sam2_masks/0000/8.png": "2a4a66df7d329dc95cbde55e77b04c0608da869860a0b29b6c3fb2540ed1d7dc",
+    "scenes/scene_0122/kinect/rgb/0000.png": "cb2c43d24180b9de8e93be509fafefd60a6a2bde7251f8501a0d2d98bbd8d9cc",
+    "scenes/scene_0122/kinect/sam2_masks/0000/17.png": "bd16c3ca792bc360fa0dab1a02b5c6845882d9fcf419c4b5a9091ddff31594a4",
+    "scenes/scene_0122/kinect/sam2_masks/0000/20.png": "c9cab2a7fc092431bbfe9df9e4ed74e03c8b909345d504ed7e34e7ac35bb859a",
+    "scenes/scene_0122/kinect/sam2_masks/0000/41.png": "c2377362a283575e628ba5bd1379de6e682b5b9e038533de541d5ef98213f9e0",
+    "scenes/scene_0122/kinect/sam2_masks/0000/5.png": "84a24108d018d866e5971b1dedb26f42ac92fa57be4c9fb0fa82476fdcb2d3fe",
+    "scenes/scene_0122/kinect/sam2_masks/0000/7.png": "50b473e23dd68b03974a0c04064c429ee554567cd6fb8fb88d74811ad46a73f4",
+    "scenes/scene_0122/kinect/sam2_masks/0000/9.png": "7dfdc9e41ffc2c9a8e4760c53ae6c48aa461abc4d350f3c600afc687658353f8",
+    "scenes/scene_0123/kinect/rgb/0000.png": "e9ad8250e10768df91ae3423630c54b32a064c102541c7e6359a1e8ab84e7f4f",
+    "scenes/scene_0123/kinect/sam2_masks/0000/0.png": "bd9348c9b6f043faa2704acd5df27c25866423f5b493f2baffecde79ec8b7f1c",
+    "scenes/scene_0123/kinect/sam2_masks/0000/17.png": "115af4ccf207a73f7b2e097ec4d3e39ddbaa32ce73d3e916af37517f75db9803",
+    "scenes/scene_0123/kinect/sam2_masks/0000/20.png": "d3476c3ed27d56829f074f435dda7fd05be046e51f03fec021cc7af14afa9f6d",
+    "scenes/scene_0123/kinect/sam2_masks/0000/21.png": "2cbfce25668008ca58f868f3b0c46e32568a717a503eac0b8d0e58a613604f54",
+    "scenes/scene_0123/kinect/sam2_masks/0000/29.png": "3d0d406ee34fe07ac3ca9d184ba1fcf60ef62c8aed616e762e2aa0762dc56758",
+    "scenes/scene_0123/kinect/sam2_masks/0000/30.png": "734c6200bf92f9ed8f2064631b3d60d98a0fb1a30644243b179244d11950bed9",
+    "scenes/scene_0123/kinect/sam2_masks/0000/41.png": "0179de9c6e2de688bb59f6b68cba450b29d02587b57aa3fc6550de851924e0a8",
+    "scenes/scene_0123/kinect/sam2_masks/0000/5.png": "1d55a08c670a1869276a2f0a8d3c1f971d297cfe8f6ebfac25638843ea6ad9e8",
+    "scenes/scene_0123/kinect/sam2_masks/0000/7.png": "6ab666be066ba8f98e61bd5e541f3fae365fcb813b2741b73a0e8445b99ed0e3",
+    "scenes/scene_0123/kinect/sam2_masks/0000/9.png": "643555681f7836538dd48b5e67425a1effef9aba05ffc9c7d1262ebfe6b5b09b",
+    "scenes/scene_0124/kinect/rgb/0000.png": "11b7dc0b263960ff486174b158fffd69dee3c42174bf0e1cc6e5ab8ded6497f0",
+    "scenes/scene_0124/kinect/sam2_masks/0000/17.png": "489b2d2182278da677f56ac2d6824923d6ddb59f36ef3269750fd537a910dcae",
+    "scenes/scene_0124/kinect/sam2_masks/0000/20.png": "1193a1a5e91419a0eb78a2d699a53d3d1fa518df09e45d0bffab4479760b4cdb",
+    "scenes/scene_0124/kinect/sam2_masks/0000/21.png": "3fc84b02742b2d9a030e5c4bf5a49bde9b992a8f5c818a76f4b0cf41bbff06c1",
+    "scenes/scene_0124/kinect/sam2_masks/0000/29.png": "37647de322f0fd5dddc91dedccea01bf45a03db22a4f60d29e0eb7be7332d2e3",
+    "scenes/scene_0124/kinect/sam2_masks/0000/30.png": "57ef5cab38e04bf26dcba2ec5dfa301cd0e79b58e6b4e4edafcc77fa2fd64c75",
+    "scenes/scene_0124/kinect/sam2_masks/0000/41.png": "9e392ee6b8dc4feff61a8422d403b6eeaeb340032ab5b5d4629702df2f510678",
+    "scenes/scene_0124/kinect/sam2_masks/0000/5.png": "d9c66fb0e42de049cf0d4b9c778c103d596e6701bfde659ab6a25d28b5b61f53",
+    "scenes/scene_0124/kinect/sam2_masks/0000/7.png": "286b5ba9e141a1c2a46ed1b343d7d333845fadaf859efe1adceaa54890ad4d19",
+    "scenes/scene_0124/kinect/sam2_masks/0000/9.png": "c688501feac458bc55d6170399d6699f663361d50ef8de32264812f8a1e91255",
+    "scenes/scene_0125/kinect/rgb/0000.png": "acc20bfdc97bd57cf131dee9467d3f3035cf4d5022b84dab150260c453e993f4",
+    "scenes/scene_0125/kinect/sam2_masks/0000/0.png": "2f390d82d9b62f650b88ac93acee5b888abd634f0b067a8c8335d89034667f32",
+    "scenes/scene_0125/kinect/sam2_masks/0000/17.png": "1a16c983d56e4825981a2e2927a01f562ef57b046be4b63f5ade9a1b283f1293",
+    "scenes/scene_0125/kinect/sam2_masks/0000/20.png": "80e9da68acc51c56f88675f0461cd66d6f2d58499d14bf94580b0fceb999a49e",
+    "scenes/scene_0125/kinect/sam2_masks/0000/21.png": "fdc77ca946b046de018ff9e5ed80cbad3aa33f5f53a3a9859a15ab9c67bc4bab",
+    "scenes/scene_0125/kinect/sam2_masks/0000/29.png": "2cdc0b9ad210fc5b48afb96aa0f1df307203f514038dabe2ec0dcea5e4e930b7",
+    "scenes/scene_0125/kinect/sam2_masks/0000/41.png": "797adf0ac28c5c59497548844a451a64a7edb85e41f95505d3a781ff37495fb3",
+    "scenes/scene_0125/kinect/sam2_masks/0000/5.png": "e29fd009578620cf85220580bb3811467c0e7f84d3774ee7f740593e1d8b7d81",
+    "scenes/scene_0125/kinect/sam2_masks/0000/7.png": "2115c6905fe4a984ad31be8f48e14a5cea11037223623080f3b396b074c9f583",
+    "scenes/scene_0125/kinect/sam2_masks/0000/9.png": "c2721eacf7eff9ed1e97368c5edf2c7c3af72c0d0c406b2eb6735edc26565590",
+    "scenes/scene_0126/kinect/rgb/0000.png": "c5147c85383cb4f27b9848ce5f346b8141969976b383088fe91358c526a242bf",
+    "scenes/scene_0126/kinect/sam2_masks/0000/14.png": "e89dd137b7790d321d4d2a2363f2e5e5c40ff9b534b8b86419378882f2e8f210",
+    "scenes/scene_0126/kinect/sam2_masks/0000/18.png": "4f11b206d6dd18d9a8c0c11a694702369df0438340a9a4ebdebfd4833cdef078",
+    "scenes/scene_0126/kinect/sam2_masks/0000/22.png": "20087abccb086f10fb5d0a1cfbe7290b38809f57cc57c479fb29d4d84bfe003b",
+    "scenes/scene_0126/kinect/sam2_masks/0000/26.png": "40bcc65a5f46459e260fe8d04e92de45c5f4dbb68b2f6f70ff3b2b2584fcb32b",
+    "scenes/scene_0126/kinect/sam2_masks/0000/38.png": "9c37e819c4803e4601961abd59f6d2f8358167e508726668f6a77d2c9cbd0a7f",
+    "scenes/scene_0126/kinect/sam2_masks/0000/48.png": "b960968db6eab4f0f590ebe0409c10f8068a6fbe3247c21c9f97b5e92457ed39",
+    "scenes/scene_0126/kinect/sam2_masks/0000/62.png": "699252e3e84edb4c1ee37eb0b69e77d03651c68d43ce984228d09ae69647e506",
+    "scenes/scene_0127/kinect/rgb/0000.png": "e48c0351d6ea620843a25a2ba839c457f9df8079fa311b0555c9de76f0c8b4fe",
+    "scenes/scene_0127/kinect/sam2_masks/0000/14.png": "398f0075f6072fa0c2d24b3512bef4f9f2065dc85f53677a33260a976f178f9d",
+    "scenes/scene_0127/kinect/sam2_masks/0000/22.png": "36a665f8036f3cbaa386d4de211efb391b3159b75dc23a41e54b5b5da39fb399",
+    "scenes/scene_0127/kinect/sam2_masks/0000/26.png": "ea3e98bc9eddb91e7ce94639a505d90b835332a2a1a1ba4815c7d33a3d3930dc",
+    "scenes/scene_0127/kinect/sam2_masks/0000/38.png": "5d8c6171048c03909e7fa98c97c1a39d6c17d38903872aea5d8367dc44d60270",
+    "scenes/scene_0127/kinect/sam2_masks/0000/48.png": "f63205d9f22b6110df9bc56f7f9c0963b79a9c7f9e6e27c3b3f7734f37f5363e",
+    "scenes/scene_0127/kinect/sam2_masks/0000/61.png": "f45d6a4982d52427d6747f19369aa4af578f0cb7ad036c9d90f3e05e0469aaf1",
+    "scenes/scene_0127/kinect/sam2_masks/0000/62.png": "37b5fa8f4f6ef88a01da2018cb857bc8995bad2ead54f73cd5aa0d1c9838aa49",
+    "scenes/scene_0127/kinect/sam2_masks/0000/66.png": "585890ed4fa47497df739e15efbd66f0f7fa9308b6d9cd46fe6db6b8125594fe",
+    "scenes/scene_0128/kinect/rgb/0000.png": "16925f715c1dbebba0747084a7c86feff0679df3ed1d476f588d9b0254ebadce",
+    "scenes/scene_0128/kinect/sam2_masks/0000/14.png": "786dcb71228db6b78329083e534efdc77cdd3eee746e4091bbaab825e0f8985b",
+    "scenes/scene_0128/kinect/sam2_masks/0000/22.png": "99972eb7415a40a773c27ce8c2cef9cf1a5b5f8edbb06565c1519fe66f8c366e",
+    "scenes/scene_0128/kinect/sam2_masks/0000/26.png": "3744d3b242b424129a3c6c40a9f134bdf0417083d9e977a9ae8e1996dcd0a3a1",
+    "scenes/scene_0128/kinect/sam2_masks/0000/38.png": "dffff115f9caeaf87fc94668071dc271b1cb5c2de29c0fc6d4956e01572440f6",
+    "scenes/scene_0128/kinect/sam2_masks/0000/48.png": "718ea5f7f15192ac43e2037b7b17d1761b5274fb4d3e20f04a155dbb26c82da4",
+    "scenes/scene_0128/kinect/sam2_masks/0000/61.png": "9bb5066520faafb6b9f49d7a1797ae840fa952c728ef6b2f44569c6de424ebfb",
+    "scenes/scene_0128/kinect/sam2_masks/0000/62.png": "5f89644458421c33ca0dc9201c21e595298b7e12cc54eb468001a96d3be6b9c3",
+    "scenes/scene_0128/kinect/sam2_masks/0000/66.png": "9689aa5c1db234554083b656a8fe4d61599e4bd43e5c3a51da22c7886fe29913",
+    "scenes/scene_0129/kinect/rgb/0000.png": "4652db8c8660e389c66bcd2d03847e84bb247dc0e48c4072a3cffdbf86c16374",
+    "scenes/scene_0129/kinect/sam2_masks/0000/14.png": "4758148ff9a362b581f067364399499a5e2f38caef6ec62236e7120031db3d18",
+    "scenes/scene_0129/kinect/sam2_masks/0000/18.png": "9aed4de68402fc99f248de45de28c865a87f78f9618b20d56068128394810317",
+    "scenes/scene_0129/kinect/sam2_masks/0000/22.png": "ece93593d605305404a74ae5373a79d82e6d098cc67e9b1cfefa3c52cb79719e",
+    "scenes/scene_0129/kinect/sam2_masks/0000/26.png": "df6cfe2981d008e29717880504ed9fd3b75e945cd17c8c84b85f886b57e1d055",
+    "scenes/scene_0129/kinect/sam2_masks/0000/38.png": "adda3decb01876a03d6d606f1fc807d0e256761ca590524b14e810e1d166e1df",
+    "scenes/scene_0129/kinect/sam2_masks/0000/48.png": "1b9459c793d3458953124e42260b108409dc6c57926083a5ef9340af02c4d0f3",
+    "scenes/scene_0129/kinect/sam2_masks/0000/62.png": "5757a9409129168f801437a27f0ba6e75f7f42e62d99c36dfdd771b0022ae811",
+    "scenes/scene_0129/kinect/sam2_masks/0000/66.png": "fee57dcefb9929b579d8f0c0906511849767fff7fe62a6a3c5ad8c8cb48e8760",
+    "scenes/scene_0130/kinect/rgb/0000.png": "9eb7f2723a528582dbe219be74158243cd04ed41de8e622dfa47b298c429f59e",
+    "scenes/scene_0130/kinect/sam2_masks/0000/16.png": "8e091abb0db7138f98d5657e3a284edbb48004a5896d374550790e78a9b6090c",
+    "scenes/scene_0130/kinect/sam2_masks/0000/25.png": "e0056c00063722123069542625b5480dd9e6af27f7efbc133abf18a21bdd3ba5",
+    "scenes/scene_0130/kinect/sam2_masks/0000/3.png": "eac3e301e1913422b4b8a949da7accf879f0a706d715aa7a7af1a35d7e20b3ae",
+    "scenes/scene_0130/kinect/sam2_masks/0000/50.png": "8ae1945a4637177327ad2bcaa26e674f77f5c42f5be323a4669e94bc906a5c2a",
+    "scenes/scene_0130/kinect/sam2_masks/0000/54.png": "590767f62cc9eb6cc8eb054aee8f1f0246bb23556cb40b9dfd45618a007dcdb0",
+    "scenes/scene_0130/kinect/sam2_masks/0000/59.png": "1f531d03f0284a0a9faad450f46319d358d5eab0492bc957bfba8a3b0a556f0c",
+    "scenes/scene_0130/kinect/sam2_masks/0000/65.png": "afc0473c42436db0082e310281a64c59097ac101ee3d497b8fedd73dd58deae3",
+    "scenes/scene_0130/kinect/sam2_masks/0000/67.png": "483064ded2e64b15a488df380cafe301938798b454f1f7de3671996ad2699e91",
+    "scenes/scene_0131/kinect/rgb/0000.png": "5c660d294b3a1fd1f6e2ab653b889c8a5e4280375aa1b3523d84edc5c93e1a27",
+    "scenes/scene_0131/kinect/sam2_masks/0000/16.png": "b045c8bedcdbe1e18c4ca26a7363b75dcc7c3bcbbfebf9461fed76f0bb6e70d2",
+    "scenes/scene_0131/kinect/sam2_masks/0000/3.png": "10281966b950b7ad888d409c884b498bed0a2b6232ba1b8647fb69f7c9f1a456",
+    "scenes/scene_0131/kinect/sam2_masks/0000/35.png": "07e0f6b98a1f4b4c5d8f28a593d11a575e6f9ad49c63873e5da7784ee9b0ceb2",
+    "scenes/scene_0131/kinect/sam2_masks/0000/50.png": "d89bd69f55b4a600faa0f8422b8c48475d14db81147009ca192e566614913948",
+    "scenes/scene_0131/kinect/sam2_masks/0000/59.png": "f1042e5aadc7846b4398db1b6aac6a325d49c37e272eaa98b5da4917abc26424",
+    "scenes/scene_0132/kinect/rgb/0000.png": "497bbf5692d0f0ed498b58d2cf26680cc4120798ac32f903c507289739c084cf",
+    "scenes/scene_0132/kinect/sam2_masks/0000/16.png": "4bf04f668c1ce0925799c7ae2d350a6a2385379dd3a7018c4b4eb55bd95ce1a0",
+    "scenes/scene_0132/kinect/sam2_masks/0000/25.png": "ab780e5cf862e7c26e81024e7b3e80abfc1cf1103df44fe9932e6160ba3b994a",
+    "scenes/scene_0132/kinect/sam2_masks/0000/3.png": "730a063df51fc847cf39b139d4b9dd1e3ce5cfe1518c6c237da98e3b1162c0e8",
+    "scenes/scene_0132/kinect/sam2_masks/0000/35.png": "3d8e5502e40f33044e7936adc1733c2dbdb18a517add6889a03bd0028c5c6463",
+    "scenes/scene_0132/kinect/sam2_masks/0000/50.png": "feae93097ac93b4c5c242bdff545f0b92abde16c9e91d392b5976c7b81f68956",
+    "scenes/scene_0132/kinect/sam2_masks/0000/54.png": "f52058d4874d7be2c3cf959b60ce569f2b40fa4fc6dc3f02bdfa1dc607c37090",
+    "scenes/scene_0132/kinect/sam2_masks/0000/59.png": "8e22a0c5bb40df16b8100877a145e7b5854ba1ef6ebd45d050a2b005ddcb52a0",
+    "scenes/scene_0132/kinect/sam2_masks/0000/64.png": "f6b465e1932b02408354b476f2983eb406ce40fa6ee962e94e8c9a5b613b424c",
+    "scenes/scene_0132/kinect/sam2_masks/0000/65.png": "42c5d72257ce51a7c616c6a46253c2323e7c59060ea8f9410f52bfe27489146b",
+    "scenes/scene_0132/kinect/sam2_masks/0000/67.png": "ce7d88780b22a8c899852592fcd02f6bc3a00f83dadd39588a4cb4336bc6f2a3",
+    "scenes/scene_0133/kinect/rgb/0000.png": "c7bf84fac5190c1a55d445b4c9141bbd99b8882651aa428f1cb82dc06f1e10a2",
+    "scenes/scene_0133/kinect/sam2_masks/0000/12.png": "e8089fc576aee5c6951d101b30aabea8bfb6dc0b50aeb26b74c499a47bc7590f",
+    "scenes/scene_0133/kinect/sam2_masks/0000/13.png": "baf319c0021217b7db5bff467aa0b5e57d0df958577d08937dbede84f1efe1c8",
+    "scenes/scene_0133/kinect/sam2_masks/0000/19.png": "ddf91588dc53e32824c815b7606f764d209173b8c51d601dc9af450c46ce4105",
+    "scenes/scene_0133/kinect/sam2_masks/0000/23.png": "65e984c1e499004d28b069c5fa265a1e40455fdb39279011a67edfee347eab7f",
+    "scenes/scene_0133/kinect/sam2_masks/0000/42.png": "4f1c6473b474cf8db43e54330f29042faa9dd5f5ba153a6f759d2ab00ef56d01",
+    "scenes/scene_0134/kinect/rgb/0000.png": "a7d68fd8a0995200213e14cb58ad8455348f0f7503f47432f106039960d6324c",
+    "scenes/scene_0134/kinect/sam2_masks/0000/10.png": "a6c54ac93b651ef29cb7aa070e78b6907e8bbc9ffd00b19f6a2e59a593e9ab82",
+    "scenes/scene_0134/kinect/sam2_masks/0000/12.png": "9eeb67aefc90ca88bbce4cd6f975dcac5e3369e292ef01c15605d78b09c371fc",
+    "scenes/scene_0134/kinect/sam2_masks/0000/13.png": "67d65ef466d067b5200d66a72b24321ba4de230f0614bfc0d852209f53b3c080",
+    "scenes/scene_0134/kinect/sam2_masks/0000/19.png": "cd77362fd843be1cfd33e915eb9675222307fe5753747f4f755f8724fca3546e",
+    "scenes/scene_0134/kinect/sam2_masks/0000/23.png": "e92d6490dca851022aef25860a1a9fc7cee42222ca0a6cef1ddbd3c0346a9975",
+    "scenes/scene_0134/kinect/sam2_masks/0000/39.png": "f7c39f8f8f814ad4d494e119944fe43c096f3c181d0d95f3fc50b0cbcd096e3c",
+    "scenes/scene_0134/kinect/sam2_masks/0000/4.png": "245fbea4ad82c71c3930da1c42fd189a29890bc752cd88f91a83cdf756a3635a",
+    "scenes/scene_0134/kinect/sam2_masks/0000/42.png": "2aa7f54fead83e3f50c0dbfc13cbf5068b8ba0e09dfaa917174b7ef61c8119ac",
+    "scenes/scene_0134/kinect/sam2_masks/0000/6.png": "ba0fc00b2d7a5187cba8c127a8e9b6ae8c19d5dcf01fcc3dbbeec1c4914f0a9e",
+    "scenes/scene_0134/kinect/sam2_masks/0000/68.png": "70ab77c6e029bc4c373e72629b57ec1cd3f18a1611ea96b30ae3fd1208d69141",
+    "scenes/scene_0135/kinect/rgb/0000.png": "1aea30e47e2bf804d54e40dd92cbbdab8917238d78d782172253510fc9455a34",
+    "scenes/scene_0135/kinect/sam2_masks/0000/10.png": "1b13a703a9a931825713f1dd636c02f57d7c2007e41a5e6f62424d8fb55f6010",
+    "scenes/scene_0135/kinect/sam2_masks/0000/12.png": "a7c53b1ed65bf16b1a849c12354f6b571b2591ca5e5c726fd50a4fd39adafb72",
+    "scenes/scene_0135/kinect/sam2_masks/0000/13.png": "3f0750e1e6cb857cb66ad93f7bce3aafd580a29bbb0712ddefec582a6d525ca6",
+    "scenes/scene_0135/kinect/sam2_masks/0000/19.png": "5c14bada974e00c9b5ff3add3754e317f59382a28241ecb3761a505d02d56d7f",
+    "scenes/scene_0135/kinect/sam2_masks/0000/23.png": "4e0f32136c2187990f165a4a5495dd726967ed019a6e842bd1c11844ea42b386",
+    "scenes/scene_0135/kinect/sam2_masks/0000/39.png": "727e54374c0ef49c3bad5c277a49dc39a76d30cde807281469f187f4a06971de",
+    "scenes/scene_0135/kinect/sam2_masks/0000/4.png": "58b487eaaf25fa9fdaf19079a9e730e9e39095f72016e657223778411d879168",
+    "scenes/scene_0135/kinect/sam2_masks/0000/42.png": "02ed6f43178ee82b655d7857cf2858163675e5a5b68d019e9b60e02ba9aaafe1",
+    "scenes/scene_0135/kinect/sam2_masks/0000/6.png": "8f20f5fd787b971d84641aaf055c9aaa28c30b6d27dd903655f35c52b1a00433",
+    "scenes/scene_0135/kinect/sam2_masks/0000/68.png": "413034ed4e5d976a9f16fee330fad68fe7694870f59095ac7474ef868263e750",
+    "scenes/scene_0136/kinect/rgb/0000.png": "f57437ec0c197c2ed8f4ff57d4ec9e1b16fb326d2cb4925de25ef7d6a3e24ae5",
+    "scenes/scene_0136/kinect/sam2_masks/0000/1.png": "62c33dea383a412d8c328af9613b0dde37dfa762e41969ca61f0cb82fa15afeb",
+    "scenes/scene_0136/kinect/sam2_masks/0000/13.png": "575a841b8ae1efdffc9544cc94c461c28a9a04bca882c2a0d120eee5ae927fc0",
+    "scenes/scene_0136/kinect/sam2_masks/0000/16.png": "62b688089506e0df97ec5f2d1741effd381307bcb1acb7fb8ca42d189c12ae5b",
+    "scenes/scene_0136/kinect/sam2_masks/0000/23.png": "2a83c84a943a6a5bee65528e8d1f4543f882b3d7d87047691a7f2b871dd43b8c",
+    "scenes/scene_0136/kinect/sam2_masks/0000/35.png": "37677f75350eff3d69f21d76f10a035dd9b0a0fbdc06b7a752f24db77431a6bd",
+    "scenes/scene_0136/kinect/sam2_masks/0000/4.png": "a09ac58a4737bc1a73c6f6aa4547c90a382c45ae8581beb55aec044a503ae32c",
+    "scenes/scene_0136/kinect/sam2_masks/0000/50.png": "970f8377e06fb31e66906186d7f010a7e55740d08ce81da7852e6c02aa392c34",
+    "scenes/scene_0136/kinect/sam2_masks/0000/53.png": "3213d7e31868a7429f0e314cf6f4c0bda2806476e21645e3645461ed6b65a4ab",
+    "scenes/scene_0136/kinect/sam2_masks/0000/59.png": "d00ccd140dbea59fce93497a73c538fa3fb9334d6efa5c285f11adc4e96f136b",
+    "scenes/scene_0137/kinect/rgb/0000.png": "ede02fff7219484973f0007c1001007fc0cb5b70d3fe35b80000de9461d582a7",
+    "scenes/scene_0137/kinect/sam2_masks/0000/13.png": "30fcdb818ae6a09771884b99a6e1e4fcebebd805ea2580c56e17474700426921",
+    "scenes/scene_0137/kinect/sam2_masks/0000/16.png": "46ac5b3be876ddb50cc44fbf9c595fb5a6890c6710547b62bbb26e69c61fcb30",
+    "scenes/scene_0137/kinect/sam2_masks/0000/23.png": "d8afa99b812bc3e3d7f1b44cf97276dddbf64ef316c3047cb25a7815c099d15d",
+    "scenes/scene_0137/kinect/sam2_masks/0000/35.png": "8de32b1ee07ed76c94884282d3386af36bc8a508070dbc1f509f83f9d0dd31b0",
+    "scenes/scene_0137/kinect/sam2_masks/0000/4.png": "13f456b529c69253293aea477e906268d02290ec80b6b4cd9c84a6645b4bb0d7",
+    "scenes/scene_0137/kinect/sam2_masks/0000/50.png": "ab74b68b3c2a2f952be5962eeb64ffbd08cdfdf3f069dbbcc9710c20cc23a3e0",
+    "scenes/scene_0137/kinect/sam2_masks/0000/53.png": "e974d1265c84811c4d7ad5441236bac5bbc0a59f22c4f9bb7917103eac8b3ec2",
+    "scenes/scene_0137/kinect/sam2_masks/0000/59.png": "a25b21b6e3114732c3ce2a729669c7395103bd6962bbacdf7a1d90f23d60ff2b",
+    "scenes/scene_0137/kinect/sam2_masks/0000/6.png": "64f2eeabbaec83ca02af798396f9a323c8574418bfb5587b65e8199638e72bfd",
+    "scenes/scene_0138/kinect/rgb/0000.png": "f8953190e6e094ac425d34ae91b24d999519009a499414c257b2f62e3e0885aa",
+    "scenes/scene_0138/kinect/sam2_masks/0000/1.png": "fc096212f23e58fc513c36e5b878c72a9a39825d8455ca1aaa38a4692458a0d7",
+    "scenes/scene_0138/kinect/sam2_masks/0000/10.png": "36eff4f4cdfb978908374e954605b7bee76ae1baf47f87a4333ab141bd77bc61",
+    "scenes/scene_0138/kinect/sam2_masks/0000/13.png": "85e8d765a6c1cff72cb4112313edbb3a8c06726b3f41537498e3b06b8309cd5b",
+    "scenes/scene_0138/kinect/sam2_masks/0000/16.png": "bd53ed1e960a50e3c15e2fce10212d99617f859acd51696cf33abe752b1406d3",
+    "scenes/scene_0138/kinect/sam2_masks/0000/23.png": "4574678f217d0a67b3b734ecfd55e7c6a20029bfac4ce611f41e05b27e5be961",
+    "scenes/scene_0138/kinect/sam2_masks/0000/35.png": "1ecd77b18ec1cc5b08681cf6abcfa8a736881a9cd812d9d23485c03d8e30a3c5",
+    "scenes/scene_0138/kinect/sam2_masks/0000/4.png": "1766db48c2dfb5c42408152f98067b1fcccaa7fa75b598bdcbe7d341150ed2d7",
+    "scenes/scene_0138/kinect/sam2_masks/0000/50.png": "dd72252eb0f2693a46c933844154885b68c8fd284e56c4ed24b64b1b27a85fab",
+    "scenes/scene_0138/kinect/sam2_masks/0000/53.png": "f755777007e23272e31119d750de3f07802f030e49ad367ad0c5f9df1b331eaa",
+    "scenes/scene_0138/kinect/sam2_masks/0000/59.png": "47e785d32275a0bf5e817ed0000b0c548b4c145945381adae42e007cc0e64fe3",
+    "scenes/scene_0138/kinect/sam2_masks/0000/6.png": "554833ee403fb3854b7d2c4301ceb580e1d225cd53c95cfe5751dbd357df7822",
+    "scenes/scene_0139/kinect/rgb/0000.png": "25bc727f3c96699a260bc18ac50f1083ec01c5b1afd8928b0a41e66ad51dcca8",
+    "scenes/scene_0139/kinect/sam2_masks/0000/12.png": "ed15baf4a554e668b0217024c2aed8b50a0a95e9297fa8c039299c124811802b",
+    "scenes/scene_0139/kinect/sam2_masks/0000/19.png": "5e24bdf69424c95c9d819a13f74c441119e298f88ef2f1c56de70075618ac176",
+    "scenes/scene_0139/kinect/sam2_masks/0000/25.png": "dbabfcc180d3dd95212190821b4527654ad45debf62ede196e2f33c6c7eccee2",
+    "scenes/scene_0139/kinect/sam2_masks/0000/39.png": "7f030c8059c834037a80a088172593d140077536f2b1f9de06a81bf40e3e4372",
+    "scenes/scene_0139/kinect/sam2_masks/0000/42.png": "fdf904c44db1be638c564a55c8eee69075981c456b28694eadf869e1861823a7",
+    "scenes/scene_0139/kinect/sam2_masks/0000/67.png": "8d2c45270826241d49c5cbdab3f68c9d7bffa03546cdaae5f048fa4e8107e31d",
+    "scenes/scene_0139/kinect/sam2_masks/0000/68.png": "33bb47b0cd88cef0c9ed67b2cd48fe127e4bd389b1ca71b71246e0fbed311fbb",
+    "scenes/scene_0140/kinect/rgb/0000.png": "93fed808ed6acfab88947607192f4f61cc8562c5a5415ce4f5ce8c65fd8ad47d",
+    "scenes/scene_0140/kinect/sam2_masks/0000/12.png": "a922f44425b8b173912d1267698c9f49ddd3b9cbc75e6e8f317c0abf2783867a",
+    "scenes/scene_0140/kinect/sam2_masks/0000/19.png": "e3ad483db913c21a195a7703b013da0811ea52542b1abcc5da0dfa1e5730c90d",
+    "scenes/scene_0140/kinect/sam2_masks/0000/3.png": "6a40674938b5fd6ea715c11e3d04069c7165d41fef7b5442bce55e0f19b06ad6",
+    "scenes/scene_0140/kinect/sam2_masks/0000/39.png": "70c053df1f092778ee8fa278bee9a18d73766e1f8a5bd66018113c9a126bbc19",
+    "scenes/scene_0140/kinect/sam2_masks/0000/65.png": "3a3ff39c4e8e4c6e15997a925fe32c40357a4ce0d4ad7c6afad4358d0b4596a2",
+    "scenes/scene_0140/kinect/sam2_masks/0000/68.png": "a969813729950e0a0fe8db690b59b95f35c2a5fde503fd947fa6f2283abe42ca",
+    "scenes/scene_0141/kinect/rgb/0000.png": "a314d917c30033abb5507bcff746e38bf5992703e6dbee7560ab7faf63a03417",
+    "scenes/scene_0141/kinect/sam2_masks/0000/12.png": "015635009e811af45b85219e030c31f206b94fda38caa0aacce9e0251c88f5bc",
+    "scenes/scene_0141/kinect/sam2_masks/0000/19.png": "a33fcf5f4f1c898eeffc812228f134d7e537a8c1c1687020e3dd75509524614c",
+    "scenes/scene_0141/kinect/sam2_masks/0000/25.png": "6acdcefa6cf47c137a28212895905ada96786a37b43edcfe8c5a74f4460789dc",
+    "scenes/scene_0141/kinect/sam2_masks/0000/3.png": "d4c4f1bfaf9a373c05164dc813377d7259e76fcf9933434f3c2fb4c01f19bc28",
+    "scenes/scene_0141/kinect/sam2_masks/0000/42.png": "66bf8c9d84cfc3c0a6939a443d821cd4f1faaba1e866ae57160ee116a6ea493b",
+    "scenes/scene_0141/kinect/sam2_masks/0000/64.png": "300c4ae13c87673857e817a42e92c50cef03e69af58cc0ad6bc4a93159a5ad83",
+    "scenes/scene_0141/kinect/sam2_masks/0000/68.png": "c9b6e16ef48daef755f2721b186e43a905aa529e02a07e65eac3fee0bfe95f97",
+    "scenes/scene_0142/kinect/rgb/0000.png": "b2acc09bb807703c051b644a08f755b0f22afd402b534f564e4c856b60bd1bda",
+    "scenes/scene_0142/kinect/sam2_masks/0000/19.png": "fe7745c5a290c4f618f61d8705eb8a01953b077f5ac369cb2eb87f7ce855df38",
+    "scenes/scene_0142/kinect/sam2_masks/0000/3.png": "9879325d70b96167a497cac474eac1ad36fe2fcf4475e3fb858334d8dd699c6f",
+    "scenes/scene_0142/kinect/sam2_masks/0000/35.png": "d1718ef536b3ae7e0ecfcd40600779b206465b34bf1ab6bd7f19940b6cd3288f",
+    "scenes/scene_0142/kinect/sam2_masks/0000/4.png": "a7296e2d72722eb7f8febbb0ae4fdcdc46d5e80dec2514e2b2479281e778fd21",
+    "scenes/scene_0142/kinect/sam2_masks/0000/6.png": "b3c0d5841b5f08aeef2915926439a5ffb171b9d2fc12139c98b35bc2f1e29662",
+    "scenes/scene_0142/kinect/sam2_masks/0000/67.png": "792bdedfccda66948debbb409dfb4c49535dac4b1ebbad372d7ed02e5ed2fbc4",
+    "scenes/scene_0143/kinect/rgb/0000.png": "6aea20efb3ed821bb8bf94b5fdfd5ff45d96b61fbc972f3b5eae5bd9d6753572",
+    "scenes/scene_0143/kinect/sam2_masks/0000/12.png": "ddde2c8f921c3d4bb9874f6ad06409b9437fa0a53ded520a3607bb3338fa9e4d",
+    "scenes/scene_0143/kinect/sam2_masks/0000/16.png": "b64bbd4948ce4e525c73041520e8dafab12761212449f1fecf00a08080e12226",
+    "scenes/scene_0143/kinect/sam2_masks/0000/25.png": "597069b31a19e22444de0916ca7e4e9d6c188ed62bd1060932a8e89798ff4cd5",
+    "scenes/scene_0143/kinect/sam2_masks/0000/42.png": "136ef86c3e8bb0991a59298ad38a1d2dd1aace85234e4e448c4e859718c99835",
+    "scenes/scene_0143/kinect/sam2_masks/0000/50.png": "81e85028f96a31e5c9e69919705be19b781620b981caae85b7933a049c255aaf",
+    "scenes/scene_0143/kinect/sam2_masks/0000/53.png": "fc0c18f31c2da86cc50c9b89f89cc0ef12da20b54665905c87f18e8b4dff7d43",
+    "scenes/scene_0143/kinect/sam2_masks/0000/68.png": "55e1be497c70688fd3cbb066dba2bbb497aaa7e099559e7c983ed7956cecf3d5",
+    "scenes/scene_0144/kinect/rgb/0000.png": "b16ec248720a341b089ac2fb3510c47d77a6abd864d3781b65c456a207ac5eb4",
+    "scenes/scene_0144/kinect/sam2_masks/0000/12.png": "f79ceb867d57799ab76c46d7ba44071642a16a19cae92e6d38a95e2c3696ca7f",
+    "scenes/scene_0144/kinect/sam2_masks/0000/16.png": "1f62e830e7b1b0faab049089406726bd8a62397a37e63d6daa0a2edd8fbb7ab9",
+    "scenes/scene_0144/kinect/sam2_masks/0000/25.png": "dadd27ef0c53efde01b57dc113411513b8fb7fb8e3cba374201df307a74edb39",
+    "scenes/scene_0144/kinect/sam2_masks/0000/42.png": "ffe518ea4af5a4d1667dd2245499a3c2aba65162bdbf35dbf9b314a4170fe6a1",
+    "scenes/scene_0144/kinect/sam2_masks/0000/50.png": "f4fc0eb9807ac36acfaa7acffebabdccc570ad3f8874e498c0d0632c4a6e3199",
+    "scenes/scene_0144/kinect/sam2_masks/0000/53.png": "d218a1d7bd6a4c838496dba54b1e323bdc44a9b1cfabb9453a1f357a68fad0c7",
+    "scenes/scene_0144/kinect/sam2_masks/0000/68.png": "73c526d0d0f58539c8ffb29824bdc12057675722e8e1df7379f9a726d5ed3962",
+    "scenes/scene_0145/kinect/rgb/0000.png": "346a04fe55d8fea4cc95a4099fef683735cf5bc190851d99850f9ab0f48e9649",
+    "scenes/scene_0145/kinect/sam2_masks/0000/12.png": "df1e004ad13b5f6dd1e074b48ae4002050b07a17619657feb1d4e4d387b6a19d",
+    "scenes/scene_0145/kinect/sam2_masks/0000/16.png": "b53572f7fb1b7bdbd60e4dfbedfa0972d822a034c9e1c1913c36b73fa6a61044",
+    "scenes/scene_0145/kinect/sam2_masks/0000/25.png": "46691b75a3b0cf0abf4ece4d17a4a357795a2f6aa767b4557c803b904b6d917b",
+    "scenes/scene_0145/kinect/sam2_masks/0000/42.png": "5c594ccc6ac6f1b45020b6401dc617dfbea6bafc8177c7c97557b201aca69960",
+    "scenes/scene_0145/kinect/sam2_masks/0000/50.png": "f4c8d6b19787e8e535e461bad8261b00b6fe12d3fa91663ba5ccac8a182659c4",
+    "scenes/scene_0145/kinect/sam2_masks/0000/53.png": "611c91533736e84dd43b0d45e416d2b50ada50be2cd9c5f49c04125d77e3822c",
+    "scenes/scene_0145/kinect/sam2_masks/0000/68.png": "c7072535b256fef438536be00a4bdf115ff105cfc5407bd6c38ad66edcf9590e",
+    "scenes/scene_0146/kinect/rgb/0000.png": "318e47c60e306f21e6d23d75528ab9a8684d2cb866c6d9d250cb6f0d9d8d9e83",
+    "scenes/scene_0146/kinect/sam2_masks/0000/1.png": "5bf6d9041090858675f5b1a3cef1b2bf753851138d2c5f11900d125bfe6f52dd",
+    "scenes/scene_0146/kinect/sam2_masks/0000/10.png": "8b6db91645b60bb1e1baac0fabe2d8caefc7f9d8361c36bbbfd374f16a1b7e1e",
+    "scenes/scene_0146/kinect/sam2_masks/0000/13.png": "be3445b51663d388ba5d8c99553502a7b47e80d6d1065278ff24e477fd132920",
+    "scenes/scene_0146/kinect/sam2_masks/0000/23.png": "9bf5a558e37885f6d82b5645fb16e807ed897b445a6beae4b009b7cb9c35bdbd",
+    "scenes/scene_0146/kinect/sam2_masks/0000/64.png": "c98fb948c4748a95992568236c4727f8a60c1e784dbef7a748244c5707638c4c",
+    "scenes/scene_0147/kinect/rgb/0000.png": "693843b03087c4b7d24a39e3fcf4a877594c1f84b2d057ada692f246bddcf2c3",
+    "scenes/scene_0147/kinect/sam2_masks/0000/13.png": "0ce1e4e5e4621ea456ac376fbb4089de17bd82790bb3ee94d73a843ea58cdd5a",
+    "scenes/scene_0147/kinect/sam2_masks/0000/23.png": "1b3ff3d4fb390f6b7716e541a024bf7594cb18762d87a9be204861c46d706c4b",
+    "scenes/scene_0147/kinect/sam2_masks/0000/54.png": "502596ef75610d457de6cf146fb5fc50ddb7490fe2def1518e95023b50d7f9a5",
+    "scenes/scene_0147/kinect/sam2_masks/0000/59.png": "c307bf5b6cc7e7c3c736bbf6ca68cb2e40419d5981952ce71dcb75f26329a531",
+    "scenes/scene_0147/kinect/sam2_masks/0000/64.png": "5bfa673782529f8cbac024efd7e85a78956fa1056713aff6af440a2604aa0aca",
+    "scenes/scene_0148/kinect/rgb/0000.png": "6b48948f7289424ace21f1803e823a5f698b8c3bc18363ab8f01cb88178df27a",
+    "scenes/scene_0148/kinect/sam2_masks/0000/1.png": "2e421c85dcb41efb6e498aaba62f06354ba776aa2e5147166574e8f2c3a08268",
+    "scenes/scene_0148/kinect/sam2_masks/0000/10.png": "9c8420db5238ea53f2a0ada9e7ee8109dd2afed9186597176996937ce42a210f",
+    "scenes/scene_0148/kinect/sam2_masks/0000/13.png": "c89636a576dbf8d9a1d36fc39bb66776548bb765ababd58f3f25f8a1894d1399",
+    "scenes/scene_0148/kinect/sam2_masks/0000/23.png": "a3e90c529e8b30b04f27def498d741475812e83eb5b54fcb4c6b6fc6d5d3c0a6",
+    "scenes/scene_0148/kinect/sam2_masks/0000/54.png": "37b871bb0848f9e7503de3ad6812c76a729dfa53cfeb0d240cf7e24fa2131d5a",
+    "scenes/scene_0148/kinect/sam2_masks/0000/64.png": "a1078703352e92dda0312554171fdf2dd88ac1a02326ab20db5b178d9c5369c6",
+    "scenes/scene_0149/kinect/rgb/0000.png": "4c5fd3e7bf75ab5a11465bfb408ddba4890c3ac97f63c071c44cbce6d0485dc2",
+    "scenes/scene_0149/kinect/sam2_masks/0000/12.png": "0a4ce7c9723f8a5c939651277365edc5705b48c955534e71ea2c71f4851b6886",
+    "scenes/scene_0149/kinect/sam2_masks/0000/13.png": "0d0ec04af284c981ba2b11c8ff18c3d243a61e4d1e0340a5ffb1e754ab2afa84",
+    "scenes/scene_0149/kinect/sam2_masks/0000/16.png": "149b35888a2ca37544dede23642bda9af92ddc2bdfbf9aabb65fe242cd3eee60",
+    "scenes/scene_0149/kinect/sam2_masks/0000/3.png": "d9c51144ec7084baf9793c68d0aedf5b4cf0f3bbcf88e8c8cb397db8fc95ae8b",
+    "scenes/scene_0149/kinect/sam2_masks/0000/42.png": "9ba39379d0a0c26959dbdcbeba399e2ba7716afbf01a2074c58b7badf20bdb42",
+    "scenes/scene_0149/kinect/sam2_masks/0000/54.png": "55636879eb543ae2852117424e2969a86ee5fc7fae8c6ac3583925981a4de9dd",
+    "scenes/scene_0149/kinect/sam2_masks/0000/64.png": "8746db2b05bbfb0afb92fc2ed10af1f25a46f31e8c4a170001fd09afb4b78891",
+    "scenes/scene_0149/kinect/sam2_masks/0000/65.png": "a98af350f3293d3660e0906426e09072359b6c150d3bed623d93e68480b43cc8",
+    "scenes/scene_0150/kinect/rgb/0000.png": "f01516063ab8de0e254314c7b6f034a936512160c24e100b9b76b559ec7f298e",
+    "scenes/scene_0150/kinect/sam2_masks/0000/12.png": "03b4fb27150761867736d2b1a89b8c9bca3890d5426936ad668d9736813b1a32",
+    "scenes/scene_0150/kinect/sam2_masks/0000/13.png": "6a03ce8987e7fd471526bc3226d964e304d2dc47d5e703423c798c914723bd38",
+    "scenes/scene_0150/kinect/sam2_masks/0000/16.png": "8daf0c32362f43610bf2a2a80c6707dddd6fba48cda781485b9da37bbf39c7a2",
+    "scenes/scene_0150/kinect/sam2_masks/0000/23.png": "4903391a18286d26eef7a0a0f289824872a698fa243e7dce8f425419d4919303",
+    "scenes/scene_0150/kinect/sam2_masks/0000/3.png": "769cc0f351e14e733731dec12d1afdfce7158fb1c89924e41bae4ce9170d1203",
+    "scenes/scene_0150/kinect/sam2_masks/0000/42.png": "2a6aa03673b7177bf77fd740f5a124ab6d5a1d5429e1f3455c6c683db28855d7",
+    "scenes/scene_0150/kinect/sam2_masks/0000/54.png": "3944320007a7f1240c77eec79ea3e9788161a3a574233e97412d7c31036aa9e2",
+    "scenes/scene_0150/kinect/sam2_masks/0000/64.png": "811870598016ec3d2b6303bf6d221ed7a96ca0b3dfb87bf511208122c44945a4",
+    "scenes/scene_0150/kinect/sam2_masks/0000/65.png": "03c64b0e9b460955d5a4c06c58f24c8a7cf300d6e8a823af6e356a281ebf770a",
+    "scenes/scene_0151/kinect/rgb/0000.png": "bd11c7c19a2b119663bae03e0a4e37dcc805c6fcff309b550af37f421cb86b5b",
+    "scenes/scene_0151/kinect/sam2_masks/0000/12.png": "1fba69a2dc46c61d134f869a1980302e3955b2d235343764e0bf315b1ec7b619",
+    "scenes/scene_0151/kinect/sam2_masks/0000/13.png": "08f36c0060285eb62793089f8dfc7850e37f40d058696eb3121e3ee14a178000",
+    "scenes/scene_0151/kinect/sam2_masks/0000/23.png": "eee0578f74631b9ead943c3777de5a6ea27e685a686c59a6ed084a81abb23468",
+    "scenes/scene_0151/kinect/sam2_masks/0000/3.png": "d5ce0e6e3491279d3b04932198c16b67b8dd7d51fe7e724460e6e79d8c21526d",
+    "scenes/scene_0151/kinect/sam2_masks/0000/42.png": "6c2096d6de96892605577c7bb46b057bb5b4d54c9fd55b660bebf55b15d8f6de",
+    "scenes/scene_0151/kinect/sam2_masks/0000/54.png": "66065b146d20778de538deaac42e1912c946c8d416e5fb472ecfc2656268416c",
+    "scenes/scene_0151/kinect/sam2_masks/0000/65.png": "b1f6e80fffb6a22488f9754313a2b09d1ae00a29adc500b3b7c157f43fa7c4f6",
+    "scenes/scene_0152/kinect/rgb/0000.png": "b2a038e859300115c683d2ba755a6400ad9976d91f8b6d1ab00b83a50df26be5",
+    "scenes/scene_0152/kinect/sam2_masks/0000/10.png": "fc97f691669d166c371b14bffa60c4398c8274aeb6d33d8ec82b9c302c5f64ba",
+    "scenes/scene_0152/kinect/sam2_masks/0000/35.png": "1434ec4fbd9baf85c5998b7581646dbb768af3494de36c7cf11eb6d9122ef278",
+    "scenes/scene_0152/kinect/sam2_masks/0000/39.png": "35250676cd8f04e65940b55a1497bdbaf3b2251645669a9f18c9f530c7c151b5",
+    "scenes/scene_0152/kinect/sam2_masks/0000/4.png": "52dd183cf7b7e64874d239bb0e3e1d97332f24baea27ecdeaf047391998a612d",
+    "scenes/scene_0152/kinect/sam2_masks/0000/6.png": "3019de5de24635567b1807ff1adcb7027f969026803543360c5956e075f1b0eb",
+    "scenes/scene_0152/kinect/sam2_masks/0000/67.png": "ae4f3c53865645d1973739dde19f41d476adaa29a116d1921a7d41c47ca173b3",
+    "scenes/scene_0152/kinect/sam2_masks/0000/68.png": "aea42c45253ba74eca49799306d1cea31f89d38c469c7dba665f014b60b900c6",
+    "scenes/scene_0153/kinect/rgb/0000.png": "706ebbef0569233612585d42795d5b0c32f3365983102cb2f8a10ac217c50a91",
+    "scenes/scene_0153/kinect/sam2_masks/0000/35.png": "b32da079b7f66fc61856aa62cdd9e7110e104a0c296b5ed1a9582b2b11d7ed70",
+    "scenes/scene_0153/kinect/sam2_masks/0000/39.png": "7ced61feaaf5d4ca6027174b1bf828970a3fd4d657b6fc3c047604992ddb1bbc",
+    "scenes/scene_0153/kinect/sam2_masks/0000/4.png": "0c88bf6fce7142e910f3790a6ae35e623cd755fe98f837e7ce658a4d2ffe6ea5",
+    "scenes/scene_0153/kinect/sam2_masks/0000/6.png": "a3e5035ac5b9bf622b244c56835df684f13498d401c54e3fabc29bafbba5f86b",
+    "scenes/scene_0153/kinect/sam2_masks/0000/67.png": "f2bcc5b60d6ba4f50d763c35ea58551c5ceb8af95686a719d8c989c72504260e",
+    "scenes/scene_0153/kinect/sam2_masks/0000/68.png": "5ddcd343d02de3b6569d822c283eacc200dfaf6d36ec2d578941abffbbfd7536",
+    "scenes/scene_0154/kinect/rgb/0000.png": "f24956d3242b08d9440ac870714a4cecbd927fd45f21b7e48819edacf97b23b0",
+    "scenes/scene_0154/kinect/sam2_masks/0000/10.png": "ce0e9e4ea822c3fd79e1126975e318bc2933ac36fe02e9e11970d7de2f914a3d",
+    "scenes/scene_0154/kinect/sam2_masks/0000/35.png": "7b6e32bc1027632ec66aa817ef60abade5896d6095cc432f9518a08b0c9a11d4",
+    "scenes/scene_0154/kinect/sam2_masks/0000/39.png": "1a6e61b97cd4526ea78c242c3d143554fcb33cff68c8ad2fb05aae158cbc1d78",
+    "scenes/scene_0154/kinect/sam2_masks/0000/67.png": "26688b16a419886eef7e12f318689790542cada813bb4bcbfe5abee5ce53666e",
+    "scenes/scene_0154/kinect/sam2_masks/0000/68.png": "ed867364612ded898ea4f8f28ec40670b64796ad5641192c0ac6a4699a07416d",
+    "scenes/scene_0155/kinect/rgb/0000.png": "d76e6984871e4b17dd785f1ba45d7816115309477b732005f93b942a2f6b2035",
+    "scenes/scene_0155/kinect/sam2_masks/0000/4.png": "2ca082f3722c8c990b011f755c059fd07c9b022e09da2d87888656a2b2a3cc11",
+    "scenes/scene_0155/kinect/sam2_masks/0000/6.png": "9e30ea422f708b90c931226b3223f2973ebc46f8e2a169eac424cdce24544098",
+    "scenes/scene_0155/kinect/sam2_masks/0000/67.png": "055a3d0315a3a2139dc0edfcd9b231a1b230d6e767942cc6915d76b7139258bd",
+    "scenes/scene_0155/kinect/sam2_masks/0000/68.png": "431581cafc5afe25249dd709fa52e1eb4d9b209e8461864127f371c57af33e85",
+    "scenes/scene_0156/kinect/rgb/0000.png": "b9b9d96d4fdb6dd76097a74415601ed54ca25a45f4aac36c07151263df6b155d",
+    "scenes/scene_0156/kinect/sam2_masks/0000/10.png": "424aaf6ba38c7d844145620527d48f86105b77de60e6d3e937f0a6041f2fcc6f",
+    "scenes/scene_0156/kinect/sam2_masks/0000/35.png": "dc8deb140eb48e7399afac20fea00dccd8915000781d2792f27558df3e144170",
+    "scenes/scene_0156/kinect/sam2_masks/0000/4.png": "c0e01985fa84934a701f0eb26a7cd9a7842b8d4535d783c1eca85d7cd4827281",
+    "scenes/scene_0156/kinect/sam2_masks/0000/6.png": "c754e5c05dc151b307f58c11590dd0523dbc2ca62dd7f5c8ef4d5b16df577a74",
+    "scenes/scene_0157/kinect/rgb/0000.png": "2586d151e80861cd4f2db0972f3e162c3031eb145713588fcdd89bc341954d50",
+    "scenes/scene_0157/kinect/sam2_masks/0000/1.png": "d6ed1e41263048ec0bd98ef9c46d6549fb659330ec4163933d8e67a04c514b92",
+    "scenes/scene_0157/kinect/sam2_masks/0000/19.png": "b7f04f27a0e91c6c8c8af40e256831aedfd5d9af10ef3d47c0760fcf43df122a",
+    "scenes/scene_0157/kinect/sam2_masks/0000/25.png": "bafc824757ba59373635b3f2e6453077ece54d93b4181f39a7ca4b827e1ff053",
+    "scenes/scene_0157/kinect/sam2_masks/0000/50.png": "1e2025582c0fdf5990ecd85c31ad4e3bafb83ccb6db2175c0555060843230e3f",
+    "scenes/scene_0157/kinect/sam2_masks/0000/53.png": "0047bd0501d6a998ad4e0ee33684f4349de31d7e1a704d503245e4faea0f1756",
+    "scenes/scene_0157/kinect/sam2_masks/0000/59.png": "ede086b2de2248cc6d0d025489e99a9e0825720d9768f6df6e0d4987e1eecf36",
+    "scenes/scene_0158/kinect/rgb/0000.png": "8d8228580f3d01f83ba83e3162d6eaa0caeb4f8f3eb2f8a29b8604d9890ef0e2",
+    "scenes/scene_0158/kinect/sam2_masks/0000/1.png": "5a5dbcc8fc49499f6ce126e8ad48793597ce097ae5b9aaa6e568c068a16746f6",
+    "scenes/scene_0158/kinect/sam2_masks/0000/19.png": "940ab85ffae697e287f1db0af14fc09c1f034457e7af4eab5659f1a0e3edc167",
+    "scenes/scene_0158/kinect/sam2_masks/0000/25.png": "de7b1d3a3a7c52b1a971abb835999ea96b6d72ce60113e16e42d933ba657e2f2",
+    "scenes/scene_0158/kinect/sam2_masks/0000/50.png": "fab97ddb502c9aca1ae822cb5f7a79c20f41872de2b79eee63f26f95b18ce01f",
+    "scenes/scene_0158/kinect/sam2_masks/0000/53.png": "211eedcfb37c955f253d11e9de783490c2bc32b2b03a40fe71d2797bddce51f5",
+    "scenes/scene_0158/kinect/sam2_masks/0000/59.png": "529d160d34967501f4f505ed6d231326304a4d0d458d6feb9651f29daf7540dc",
+    "scenes/scene_0159/kinect/rgb/0000.png": "99cd12bfc3becdc861fe2c51009e4dddc60823218efb458ed7df548a61899445",
+    "scenes/scene_0159/kinect/sam2_masks/0000/1.png": "f3e159667cbcc16a1eb27a6de4599bf884dc368e6478d1b69b7303f4812ea386",
+    "scenes/scene_0159/kinect/sam2_masks/0000/19.png": "70f427f44acb0190bfcc6269a4d704a97cbab0dfe4ee1e2c39ec09eb114bc065",
+    "scenes/scene_0159/kinect/sam2_masks/0000/25.png": "6a00e1baac1ac833dc337f45e11ad7a025128d3161af60c6ece4db50a070cc52",
+    "scenes/scene_0159/kinect/sam2_masks/0000/50.png": "3cdb791557df068e2cd665206a8dce70f49d56854f6258bace7f5d83aa79a86e",
+    "scenes/scene_0159/kinect/sam2_masks/0000/53.png": "aaa3841f39c7d96eb814ce4af247302a20fdc698dc59b1085dd41b6388804318",
+    "scenes/scene_0159/kinect/sam2_masks/0000/59.png": "f153b8bdec211344b49d0a0081ec158cbe538bd4aa6d0d1e11551494e4878ab9",
+    "scenes/scene_0160/kinect/rgb/0000.png": "d5a4d98b8aff3a09ea3638676c0182f19134d9e052218a9193560a2ce89dc5b2",
+    "scenes/scene_0160/kinect/sam2_masks/0000/33.png": "68bb01eccf26880ca2a3f0f07c05df42ba7e6d6a957988e5cd640976352c2de8",
+    "scenes/scene_0160/kinect/sam2_masks/0000/47.png": "ced2e73d53c722fc7fcedd91b0c31d286926564db7df22d64d9e340e80ff2a91",
+    "scenes/scene_0161/kinect/rgb/0000.png": "ba4b20b94800f5c9600c27adaae2d051cc970ac8339464cb3a5d565e21486092",
+    "scenes/scene_0161/kinect/sam2_masks/0000/31.png": "f78c7899eb06064a4c739996617295211374d91d66464a701bd86fd0a4d7732d",
+    "scenes/scene_0161/kinect/sam2_masks/0000/32.png": "e06024259f1d6eedf6f4b307c042018f0a519b7e52843d893f52cf7508e9f64f",
+    "scenes/scene_0161/kinect/sam2_masks/0000/33.png": "afcbf90a45bffddec794c24115ed4fc4c4633d1eb306b91a7aa9c7eb95c011e7",
+    "scenes/scene_0161/kinect/sam2_masks/0000/47.png": "68a788e8c77f7cd30f81ec506618667af2dd424d41e8fa5728dffcaab0a8e0db",
+    "scenes/scene_0162/kinect/rgb/0000.png": "f3e49c8368c0699149c607bf7c31e4d86c009bb95fabd7c90111c194973db807",
+    "scenes/scene_0162/kinect/sam2_masks/0000/32.png": "267083984f7cc481f626b08c8c17dbeeefd07aff740f834504a366230c8fc370",
+    "scenes/scene_0162/kinect/sam2_masks/0000/33.png": "8c2e3d89d7db90616866ef9749802bc78539bb477550579f2f021432fda5398c",
+    "scenes/scene_0162/kinect/sam2_masks/0000/47.png": "5079be751045c4dddf38897e921f8143ed2f0cdf20d321b0e362db907ab166a5",
+    "scenes/scene_0163/kinect/rgb/0000.png": "0239c733de99f62b23f456bf033bf55ef9f0f415023358c2fad5d53559a13915",
+    "scenes/scene_0163/kinect/sam2_masks/0000/24.png": "82a693cfed9e71187e26fa42e126c926dcf648560d200511a2f49f0929ffc2ad",
+    "scenes/scene_0163/kinect/sam2_masks/0000/45.png": "c54cfd81d2026ad9af1ff058997ee840dd9b8d913310bd207092a3c0e5ffff2c",
+    "scenes/scene_0163/kinect/sam2_masks/0000/55.png": "c0601a2b48a4ed4b012affd1dc144717ef73b312ff7da56f8fc15c67bbb3742f",
+    "scenes/scene_0164/kinect/rgb/0000.png": "d9798a9bc77b163ecb80e396aaed8c853d42935a5c15651fd6944140c64f53ae",
+    "scenes/scene_0164/kinect/sam2_masks/0000/24.png": "84570d2a393451b158e782527ddacacb4ec0716ed34d2effcfb83f8331554bb6",
+    "scenes/scene_0164/kinect/sam2_masks/0000/45.png": "0429a541e1d961d278f8834d489fc770824ef2bc9aff1352a472caaef16101da",
+    "scenes/scene_0164/kinect/sam2_masks/0000/49.png": "f310d01d35431114672946e6e128cab8ad4dc04c96be813b3bd4bbacd2e14749",
+    "scenes/scene_0164/kinect/sam2_masks/0000/55.png": "fe30daf56e9767d38eb91518c6ea9ef27a899189c07ff69b6d25db6fb855244b",
+    "scenes/scene_0165/kinect/rgb/0000.png": "db4b2cd26cb3ba73c9f96da44009f38e674d62244454373abc64be2d88112ae8",
+    "scenes/scene_0165/kinect/sam2_masks/0000/45.png": "3b877599417ebc4d01c0e869ead2d718e544344e2815afa6fbfc9235d6abc84f",
+    "scenes/scene_0165/kinect/sam2_masks/0000/49.png": "443d3e758cb40eed8131ca73d9dfe23d97b561d4d7e667353bf678137928a3a9",
+    "scenes/scene_0165/kinect/sam2_masks/0000/55.png": "59a7bc3da00ad903e12c72d4bae58117377d3bef700c29c9cd31aaa0ad3c13f4",
+    "scenes/scene_0166/kinect/rgb/0000.png": "70316c48751f941e87f7ab5e30c3ae6a56bfa9015d05e917973f59d7177561e6",
+    "scenes/scene_0166/kinect/sam2_masks/0000/24.png": "fa4db91a92d3dca3884e8672b1d9b2b335796a75b69f554dad7bd6b85b9763e6",
+    "scenes/scene_0166/kinect/sam2_masks/0000/31.png": "f5009eb63125870077893523678bfbec9005f55f60253cefdc14052abf4ddcd0",
+    "scenes/scene_0166/kinect/sam2_masks/0000/32.png": "072de44a6e0596fe8ad287ce83aeb63a4adc31ae345e0345c2e0355e1c48e97f",
+    "scenes/scene_0166/kinect/sam2_masks/0000/47.png": "7d0df0b0a4e7025e17645e49d8c29e91a24804c0d629c5c2de9724d362cb9c20",
+    "scenes/scene_0166/kinect/sam2_masks/0000/49.png": "0e630ec5867342bd4fcfc491977f84271b7af159a967450f3de2b48644831e2e",
+    "scenes/scene_0167/kinect/rgb/0000.png": "6cd86a4d083381e609f534036e4eba013a563d7e1b1c1cbef565365e868c20da",
+    "scenes/scene_0167/kinect/sam2_masks/0000/31.png": "2c12a98978d390e481d2b7259be9e664515b51236346ae2b36d39f4fac73b6c9",
+    "scenes/scene_0167/kinect/sam2_masks/0000/32.png": "49201d705aee74eafe90fbf22c650b955dea2970240a5c537ed30fe3e139139c",
+    "scenes/scene_0167/kinect/sam2_masks/0000/47.png": "7d0e40c296870a16a7f6011576217fa33094488a42571c0b4b82e7e9b520bb96",
+    "scenes/scene_0167/kinect/sam2_masks/0000/49.png": "bbceac674d0c6528b23c5126c97dc0d04b8f0b0a44e089920ba340f55be9f812",
+    "scenes/scene_0168/kinect/rgb/0000.png": "fc9366a9086e8521dde80d4015ed64b4a6e4916759d197fd45a0c1d0a370b175",
+    "scenes/scene_0168/kinect/sam2_masks/0000/28.png": "68b2264e07ff5aa32219160bb2bc2a6db20c51f1aa9ffcdfff7f5f3f5d389f9a",
+    "scenes/scene_0168/kinect/sam2_masks/0000/33.png": "b8b7ab25d4c0671537b69b6271db40545a956246d03c594d01173a2713c9ce64",
+    "scenes/scene_0168/kinect/sam2_masks/0000/45.png": "4a0f85250bad227fc675b9bcd5377bab1220a7d1f9cd5d30a29cfee4cf8a51bb",
+    "scenes/scene_0168/kinect/sam2_masks/0000/55.png": "ec6d74d47754a8ff7c51964b869bcc6ac151896a32c2df638cca6a458a40fd7f",
+    "scenes/scene_0169/kinect/rgb/0000.png": "4302c30695bc6d35ceaa949fdead4e8bd340aa35c4d31b3d368c23e692dccb84",
+    "scenes/scene_0169/kinect/sam2_masks/0000/28.png": "76f8aeb2502f93848feb35d7d90182df32ea5579da7ad4274f9a764978e66ba5",
+    "scenes/scene_0169/kinect/sam2_masks/0000/33.png": "fa3786a7046ed33305c903d950f2774c6564f2821ecc72e9d6c9a606cd5da498",
+    "scenes/scene_0169/kinect/sam2_masks/0000/45.png": "1ea4cff45da500c064c8956ea381ccfff5ec39db4dfadf64ec127128451b37d7",
+    "scenes/scene_0169/kinect/sam2_masks/0000/55.png": "5e1336e84b9ff025d776b1f46446e1bbd8645a0324581c70034f854fad4959c8",
+    "scenes/scene_0170/kinect/rgb/0000.png": "14013000118a840a77a838ba23c012a76f80895fb5616757a93b1b66d24df4d0",
+    "scenes/scene_0170/kinect/sam2_masks/0000/45.png": "b756fabe32a10db8748a573a4dc0f9a14f803ce04b3db303fba45444fc64113a",
+    "scenes/scene_0170/kinect/sam2_masks/0000/84.png": "50ccae0bf9b41b93862cb51d46bcccf1c3820f4ff7b224a9f6deacd30348e246",
+    "scenes/scene_0171/kinect/rgb/0000.png": "fcf0e1c2a272c37fc6ad79985cc0def72fa3fec01dd80cf667f6efdf192017f3",
+    "scenes/scene_0171/kinect/sam2_masks/0000/45.png": "d0c3e94b69658edf29f126cad277154973868292f54377785427ff3281e610d6",
+    "scenes/scene_0171/kinect/sam2_masks/0000/82.png": "ecf8deadc9e138b8375b0f730e970024efed5126c1069e5da8c66f427faeebbc",
+    "scenes/scene_0172/kinect/rgb/0000.png": "3e69128aa6846f99c015cea9e82d93eab2d81582159c4194875fde6d846aa73c",
+    "scenes/scene_0172/kinect/sam2_masks/0000/45.png": "f4b469b1e63bbe10017f720bb1099adf10d4242235b880a8f2237eb07708e38b",
+    "scenes/scene_0173/kinect/rgb/0000.png": "569a3adfa2794cce90fcbde173b7fb83fb024d9eeb9956cde352378173dff139",
+    "scenes/scene_0173/kinect/sam2_masks/0000/28.png": "62db571caa6e03db5cc5ac71624e84977b986ced5d59cb338e2274516957360c",
+    "scenes/scene_0173/kinect/sam2_masks/0000/45.png": "e05419d3fa009ef111e2928e4d6aefc22ed0e6558cb9edef63ae75169e96535a",
+    "scenes/scene_0174/kinect/rgb/0000.png": "b107e0d071897950f99533fca55d819c03266ec5cb1c23f932bf8b2f541b5410",
+    "scenes/scene_0174/kinect/sam2_masks/0000/24.png": "6ba0d7fdabebd65921159f795efce3ad088d5af1a2be01f7a2b27e4275d736c2",
+    "scenes/scene_0174/kinect/sam2_masks/0000/31.png": "0625bff739bfb31f2bf752f9a4365273e6d51fcb04698bf15b6254e9b23afc20",
+    "scenes/scene_0174/kinect/sam2_masks/0000/74.png": "b05df9c45bab1aeed45086dc53d0af1d24cc6e3836c00127f7a2fb308cf4de2d",
+    "scenes/scene_0175/kinect/rgb/0000.png": "43f048c3196746024abb38579b32796e54aaf5b1726774c51b9eacd4aeca40ba",
+    "scenes/scene_0175/kinect/sam2_masks/0000/31.png": "fee8091d300a35cc616492c2ca98d5cbb125a313f4e6a6d74376ba9d58c59509",
+    "scenes/scene_0175/kinect/sam2_masks/0000/76.png": "f06a1f36961821d912f7f1733177bf3de51436393db041bfcba33ee2bb5aae3b",
+    "scenes/scene_0175/kinect/sam2_masks/0000/77.png": "d402c24fa1e46505dc47b77a294a281392da97ae130a13cc7116ae955294e890",
+    "scenes/scene_0176/kinect/rgb/0000.png": "0071360ebdef1e55ab87953f4b50b06ed585e7d0bc10d9042046356b93389905",
+    "scenes/scene_0176/kinect/sam2_masks/0000/31.png": "a198734edde11a078876723f36423a7ca62eb2dc32eb9d0ec985f57187f28fae",
+    "scenes/scene_0176/kinect/sam2_masks/0000/74.png": "c8ec9e03fefe791e16a60f71084f4fda731ddfcc5dc1bc02f325c1531c1924fb",
+    "scenes/scene_0176/kinect/sam2_masks/0000/75.png": "bd7196010825cadb30aeddd32cd2231ff273e70dcdddb1ce01b6f6d0b8574d76",
+    "scenes/scene_0176/kinect/sam2_masks/0000/76.png": "37b94e6328cb2fde725acd94dc09da79d7d240c8c2e8d45128613271251fc590",
+    "scenes/scene_0177/kinect/rgb/0000.png": "08d48c4deac1c594a400c73a546ac4be448aec2ada3afc46ed844b6da21d1c35",
+    "scenes/scene_0177/kinect/sam2_masks/0000/31.png": "8fb54c3c9dda6af3386ccc487ec0ee5eab494cf5e682ecdca33ca52f7bfdf9c9",
+    "scenes/scene_0178/kinect/rgb/0000.png": "6c19b6f2a582283e830998e5fabf671a6a8b41d0636caec2fb0282eb71287345",
+    "scenes/scene_0178/kinect/sam2_masks/0000/33.png": "ce1d93260b764f18c9dc900ec7caf863694c53169bee823fcb7ca9ac77434b50",
+    "scenes/scene_0179/kinect/rgb/0000.png": "ce674978a459752ce472c0a3e97255d34358d72ce31bc23c897238d7231c2aa4",
+    "scenes/scene_0179/kinect/sam2_masks/0000/33.png": "fe069b30eeac75e2e511317bc77ef655c494ee86beea536a25f269ca2183b060",
+    "scenes/scene_0180/kinect/rgb/0000.png": "9dbe0b2eb0749317af594fc135cebb26a916943cf0f560847239561cd68237f4",
+    "scenes/scene_0180/kinect/sam2_masks/0000/33.png": "84bbf9281b2a3a57e747ba8d20aa39bca853f0273ff14fea582c08b12297dc07",
+    "scenes/scene_0180/kinect/sam2_masks/0000/80.png": "d5082ad7e414d7bd0b51b551ab25fca922c89a435356ff0de966708821f3923c",
+    "scenes/scene_0181/kinect/rgb/0000.png": "31c17494b4b172c876fd5f0b568180afd0227d37c7eeebc528a91f06e82203b1",
+    "scenes/scene_0181/kinect/sam2_masks/0000/31.png": "f883cf937061a8f297488c99adefd6d84e47942aebc524bd02a5cc3fdaa7af41",
+    "scenes/scene_0181/kinect/sam2_masks/0000/45.png": "bd63ab7ecc5f2f877f4179112ddc179295a4ec89d19c0aca0aeb6d890093dc2a",
+    "scenes/scene_0181/kinect/sam2_masks/0000/80.png": "3c77eab8a90be2b6660b89f671c38db4960e02a088f3a1441afa894b9f12bad1",
+    "scenes/scene_0181/kinect/sam2_masks/0000/86.png": "8a50a559776653bc5168f1e099e8fbdc5c93f823a6da81519ffc47b4f63ee68a",
+    "scenes/scene_0182/kinect/rgb/0000.png": "c5e8f03c0ac1ee0fde528a5c0fa3d8b6072c64a9b83eeb17792e6768f2607919",
+    "scenes/scene_0182/kinect/sam2_masks/0000/31.png": "032a671aeb2d728ae14a411e300cb90a24cd61089471ad4630eda91a0c88f315",
+    "scenes/scene_0182/kinect/sam2_masks/0000/45.png": "cbcdaf5c7b728d72d9cc1846a1feee8231f53de4089779882be7ee4645bc750f",
+    "scenes/scene_0182/kinect/sam2_masks/0000/72.png": "6382b8ec9f9db0e48a32467ad86f0f0063ed8d176b6c771fd5bde22095b1c3bd",
+    "scenes/scene_0183/kinect/rgb/0000.png": "8c5e13f3130e2532962df163f4909da0d1692be8f7cf338656f4027466a97e41",
+    "scenes/scene_0183/kinect/sam2_masks/0000/24.png": "dec2624bdb201fdd1a6eab1651a4c0d9ca1f183c9650ce149620169fd6b20648",
+    "scenes/scene_0183/kinect/sam2_masks/0000/33.png": "93e5f40579761252a549d55ab440aa6a0566731172ce3a47472605b70a623958",
+    "scenes/scene_0184/kinect/rgb/0000.png": "61b7f0e9547fa78a27581b012cd13dba326749a41873b90db89db25a848a43bf",
+    "scenes/scene_0184/kinect/sam2_masks/0000/33.png": "fbc69e224bea74fce9a9198984f5ff3882bfabc5e79f55ff7a4a12ad2d89fa12",
+    "scenes/scene_0185/kinect/rgb/0000.png": "ffd1abc9bf9284c5664e79e00a497a7e4753973d7800b782adbb2272b399d608",
+    "scenes/scene_0185/kinect/sam2_masks/0000/24.png": "b129add3c758577f491e07599d9e2c2846ef948545ac890c674bfb4c58bd7930",
+    "scenes/scene_0185/kinect/sam2_masks/0000/28.png": "318b2c9182448aee1fe17293895786b5abd8068a0d5a7a63b7b672eed1701f44",
+    "scenes/scene_0185/kinect/sam2_masks/0000/33.png": "04e35803b7c15c78bd3846b6c1309106545ba015dca4b8f280eb1f4cb61f5e2c",
+    "scenes/scene_0186/kinect/rgb/0000.png": "8c53a41023398ca76c06d2e432d85edce14d2c98af58a2abb146e363c79539a2",
+    "scenes/scene_0186/kinect/sam2_masks/0000/73.png": "76c0822f00ad37333162460e70a6b9de20006b823e18749c647901d8f12a9587",
+    "scenes/scene_0187/kinect/rgb/0000.png": "50ab00b8e408acc2010bee6584ed8cddef6a5abb37e6330f334fdffd24ab7346",
+    "scenes/scene_0187/kinect/sam2_masks/0000/74.png": "0a315ec47b622ccd20bed6aab5c7c7b71d75418b4636d6eb3cbac279f0f612aa",
+    "scenes/scene_0187/kinect/sam2_masks/0000/81.png": "61fea5d5686ba5498a966ba4d67b075954577724b3f255e3c64853e0c6485479",
+    "scenes/scene_0188/kinect/rgb/0000.png": "396fa7df08ff0b3aa9c4401557f28b7cd33c782d14f70cb965eea2d97526ee62",
+    "scenes/scene_0188/kinect/sam2_masks/0000/17.png": "3fbc7ecd9775545a4940130279d52df4426e45c8c08a576a8f502d0eb1b0bb0d",
+    "scenes/scene_0188/kinect/sam2_masks/0000/20.png": "d46853778be4f5700892f1b45b64ac46966efc0d8876619e43c813f6017401fa",
+    "scenes/scene_0188/kinect/sam2_masks/0000/27.png": "46fd982b441129765724ccb4126678c88d75e9697af876620e470557acedb586",
+    "scenes/scene_0188/kinect/sam2_masks/0000/30.png": "7074f0cbe81c7c8fefdd55905bf7ce2dcc6b2280aca302c6bdcc735c7cb1b015",
+    "scenes/scene_0188/kinect/sam2_masks/0000/51.png": "c76d2e8b93c6e461abeea99b8370b1b856a955aa7614fb6f8a2c949686c9a9b8",
+    "scenes/scene_0188/kinect/sam2_masks/0000/62.png": "aa7516fa0d5f95af5e9fabcbca15b16b61073b497e59ea9b5837ff2867fedf45",
+    "scenes/scene_0188/kinect/sam2_masks/0000/63.png": "1548d773d64a2843e92a84b5d718fe5af5020dd51416e57f4adee7c7638473e1",
+    "scenes/scene_0188/kinect/sam2_masks/0000/66.png": "6d3ceb4a304886d9eb45f8fd9a1a9b8eacdb90aed74980380370966e34aab2f1",
+    "scenes/scene_0189/kinect/rgb/0000.png": "8befc56872fc5986e97c19d3463faf35cebf63e43b66803963a26e930b85bda9",
+    "scenes/scene_0189/kinect/sam2_masks/0000/19.png": "96a70bb0eb20a165005638cc394ee4042293717124918fc4e63565c356bd4805",
+    "scenes/scene_0189/kinect/sam2_masks/0000/3.png": "d27b644aca0ebd22dc74f64c29510f5daf390a9ce331b117b18f4400253db2bf",
+    "scenes/scene_0189/kinect/sam2_masks/0000/35.png": "a5bb7211ccfb05ff9c33205c0633ef9c30eff5af78cd73ed8d2bc76860118281",
+    "scenes/scene_0189/kinect/sam2_masks/0000/4.png": "343e3c8028ea341ec15d206c3df4b4e8de08afeb0da8af01cc924d3c8a458867",
+    "scenes/scene_0189/kinect/sam2_masks/0000/6.png": "4468b27ace7d5ed44087d498603be8e3d8d9da2a812a12fc5772c5d9fba12ba2",
+    "scenes/scene_0189/kinect/sam2_masks/0000/65.png": "3ffc2ef045c6e7b87412d032a08a207122737e9ecdfa1a40383e8dfac4730773",
+    "scenes/scene_0189/kinect/sam2_masks/0000/67.png": "1b445ccfe8ad23272ad579d9418ec5b8a39782f6c08a1be57d4069cb91ee3542"
+  },
+  "checkpoints": {
+    "GRPO_RealVLG_GraspNet10P_Bbox_3B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3380,
+        "sha256": "8184ad52d4baa1a71de99cdae22a917b41863c2ef406d4a65a495fb0736a82af"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4948002040,
+        "sha256": "438c7ea540319f242cb4db6bb50438b28e0c90628f945bdc4a43348547625c61"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3183665920,
+        "sha256": "02c90946d95f41b8e24541d77d94fede5df3381d3d0921031830477187362cd6"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 65542,
+        "sha256": "ef19595fee59c42c67ce874c52c73eb4aab18ae37cb2d8c62ad5730a43440ef8"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GRPO_RealVLG_GraspNet10P_Bbox_7B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3192,
+        "sha256": "5b367b56d34d58a1cadba2a45da45dfcb0e81364e1d5c44c527886566f2ad098"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4973963672,
+        "sha256": "26508600cc0188bb83231c3f07966318ba0e75e7695135e9c6147079353224ea"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4937756040,
+        "sha256": "eb065e87187a1bf31266e97be04fae9f6e564614fba6872a8f1c8d96a9e0374b"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4995769456,
+        "sha256": "2058aeb7b2b8ce12c8f031a5c4c43b7e532a7d2a033edc4f965ffc8c72ad34e7"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 1676925400,
+        "sha256": "e2dce5e5bc8a6b5b9ea477e583aae240262fc4d353941d0fa67df781171a3943"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 57655,
+        "sha256": "1e0bcd484784fbfa9158506ebbdd4ac2bcb2b439856b92f286092deaa9324c2a"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GRPO_RealVLG_GraspNet10P_Contact_3B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3383,
+        "sha256": "aa250f514dc1444c6ae24cebd831aee28db417c0c9bfe4c4e575d931a4c93e04"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4961961472,
+        "sha256": "195ff98845d317f70d0256a23e262d278ace26a4952bfb465ffa0d1a236de667"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3169706536,
+        "sha256": "251ecbb050454a626e475e3038e74d28ec4ef53981b7fd6cca3213bb984f8c68"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 65542,
+        "sha256": "611484839f72e69c45dc8479ed611bc5945360313cb15aceba04b18ad11feac3"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GRPO_RealVLG_GraspNet10P_Contact_7B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3195,
+        "sha256": "9d2c26462459945fb26dd4fbd0800814297fc7ce01a57439c0145d81c1c7422c"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4950851592,
+        "sha256": "87884e5be0a9bec1b9e5304f5e177d92f0eeadef92479adf13a0a536c764054e"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4950672688,
+        "sha256": "3fab2055d77044d2012f45ab0de2460e508b6ca8221c2c8d49eb1834a37c6079"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4999316144,
+        "sha256": "3305c88ec3d418b0c558719ed3ede67a508e89d8cf6ecc86169542c8008524ba"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 1683574080,
+        "sha256": "01c35f59e571a1ae3f3a64bcbd543edf93ca63f3f8b97ca2ccd304c9a8b2334d"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 57655,
+        "sha256": "edfd5dccfaf5da55a4bdd993ef99828719ca5cb6892eb6c157ace75726c42228"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GRPO_RealVLG_GraspNet10P_Grasp_3B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3386,
+        "sha256": "ecca8e1f6e0f4e534811777f9ddc47f96163232284111048ffdea8f31f48ebb3"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4962041800,
+        "sha256": "552963b41d1a17feba94205eb92c1aea4b22d422700f93b8644b86cb97dd0d58"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3169626168,
+        "sha256": "159f64986e44506879e22a0d82ff58e3c414ecea190f2b860ec524abf8fb3a35"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 65542,
+        "sha256": "bacc78c6326d2cf03f6cbf12c264081fddcba310874cd20018d8ebc14e273250"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GRPO_RealVLG_GraspNet10P_Grasp_7B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3193,
+        "sha256": "9764e9e08e60a8416351a71da0c1a40ef7c5fc5267d84055f96750050d2d96a2"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4674952688,
+        "sha256": "34687391fa7a25a0aeff29aaf68e1d90b4407784de547772c33b07081856d0c7"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4997721200,
+        "sha256": "4621411560e35111b44467711639912e22687dff4f456d9a31d7dff60d5b159a"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4973355744,
+        "sha256": "cfabdec488d029182fae24ef4ac451864e920e5f249bb78a3e0cd6afc9e65657"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 1938384856,
+        "sha256": "1e2aa43fd94411f7316ccf2aaab7d853f11860009c8b32539f4c3d1defc3508f"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 57655,
+        "sha256": "f3593c830707fc3961c3104df41684104970dbbbd9617f24d98e153be39e7f12"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GSPO_RealVLG_GraspNet10P_Bbox_3B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3390,
+        "sha256": "2aaee32fdd7f167c89d488997cfb6d36c57f5bbf06660126cd11fe70001800f4"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4980982360,
+        "sha256": "a3830c206677e028563513f566a6369dd7b387a812149c97d036411018cb0f13"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3150685648,
+        "sha256": "4586f2c0c406172f86323c6def5ba668872c9e028bc831b085ecc1c530f72770"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 65542,
+        "sha256": "fd4172d6c2b9bbb2b47d8188b815b5332330fef0157ef06d283c159de5335fdf"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GSPO_RealVLG_GraspNet10P_Bbox_7B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3197,
+        "sha256": "f048cf2c4b6ac79b5703bbd84c2d04f625ce735241d0e9060f3a4bf948a85451"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4874785904,
+        "sha256": "5ee0fe0c5a938728fd8a37a510014759a9a18d7dadfa1316deb66caa82e6ed65"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4978934728,
+        "sha256": "66f9474a6fab70fb3f53bdc31d285af466675c57a3e99a7ce19b54c14193906f"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4994579368,
+        "sha256": "da857d9bc94a2753ecd61b8115d3da5b207ab1369b52947c02371c80315a38ad"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 1736114544,
+        "sha256": "56f31a5ae17179e0e1a9d7726a54f1d5e7395e6d4892d7d2ebeb404443972e90"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 57655,
+        "sha256": "850afcfabdd4b2a2c6369c3c8861ae027a8474563db8173c567b56ec3451d530"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GSPO_RealVLG_GraspNet10P_Contact_3B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3393,
+        "sha256": "22ba85e913766558d916f4c030bd0c0dc00db7ca42449c60b9ca3bb96b719e78"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4988635744,
+        "sha256": "a0f85d82666960fa0e281cafabe0a48e71cf6815b5f959426f0452c7b375dee3"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3143032216,
+        "sha256": "ece8787ced6897dc0587398e41f3a31768f4ab688f583e1fb8170f20c7a5e9d1"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 65542,
+        "sha256": "5025c5fc551e33ade553139c91e08889b4af8328dbcd6472e26ef50220f0f3c5"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GSPO_RealVLG_GraspNet10P_Contact_7B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3200,
+        "sha256": "dee6d859e8f56054fe43b0d79a5e62b244fe9a3390da1540a88681b36f1f39fa"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4916578456,
+        "sha256": "80d6c95988ea6ae2ba7097fceebd095f300c9e3f96be119dacc6d5a0d4def653"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4993623968,
+        "sha256": "cd78952297dd1ac54ccd4eac8ce70bb2d3b7fefd60d1d843cf5b5c138839722f"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4996601784,
+        "sha256": "ea2b0f6a0b4faa91eff71ae2c1bd3704564b95b27785928814dd1e98b62b09da"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 1677610352,
+        "sha256": "d66f3fe7d1a5a019e064c8c889a9e72eb27004bb08dd366e7a339b065016ad6b"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 57655,
+        "sha256": "2bcfd1c1201d2e57399f7fbfdf01617e82d740c7399d127f220f38f7d46d6a52"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GSPO_RealVLG_GraspNet10P_Grasp_3B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3386,
+        "sha256": "1fe06b2c1f4327ec0bccf5ae5bdf85799d64039a4f33b74f865248766836101f"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00002.safetensors": {
+        "bytes": 4997144200,
+        "sha256": "984f0600ed65ad2bbfc2ab9bacbe32f17ae7a9aad95bb476eaec057e9a98ed16"
+      },
+      "model-00002-of-00002.safetensors": {
+        "bytes": 3134523776,
+        "sha256": "97da844a76b04350c2a2557a115caf17b311077989ad776feda7952b65051ba0"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 65542,
+        "sha256": "3f4354a7b2fce4ef5a3f8ec893d7c4e3113fe8950bc0144c414e47c4e6f4a2b3"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "GSPO_RealVLG_GraspNet10P_Grasp_7B": {
+      "added_tokens.json": {
+        "bytes": 605,
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+      },
+      "chat_template.jinja": {
+        "bytes": 1017,
+        "sha256": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb"
+      },
+      "config.json": {
+        "bytes": 3193,
+        "sha256": "2d51cbe6c176eb1accdfcf09b26dea582b878d6a63c5fda55708069191bacf44"
+      },
+      "generation_config.json": {
+        "bytes": 147,
+        "sha256": "27d92583f44deb399dbf25a057897446f48bf5b9f50f61642a270a0e6a20046b"
+      },
+      "merges.txt": {
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      },
+      "model-00001-of-00004.safetensors": {
+        "bytes": 4898794416,
+        "sha256": "3fd386416e09536e0d67c6e99dce0bbabf294c9fd36f6c54d6b59c3bf1edbfe7"
+      },
+      "model-00002-of-00004.safetensors": {
+        "bytes": 4965540920,
+        "sha256": "37ed2a25674eb5e7af2d7eee877c17608ab77aebb139ee92c99f0922b3877171"
+      },
+      "model-00003-of-00004.safetensors": {
+        "bytes": 4958411512,
+        "sha256": "89323f886828ebcfb878a9f1230befb905495cb5aa1abefe97c5639e193bee7e"
+      },
+      "model-00004-of-00004.safetensors": {
+        "bytes": 1761667688,
+        "sha256": "21981bf1af548a72854c9ba675e32320cd3e3af24b544220d813005ffa60969b"
+      },
+      "model.safetensors.index.json": {
+        "bytes": 57655,
+        "sha256": "ed8440de8f860c4ef18a04ea0a9dd02ac2d62eead8fddb3db1a0e02f25457443"
+      },
+      "preprocessor_config.json": {
+        "bytes": 829,
+        "sha256": "dfc7263fe735989c65c290d394198c4724d5afc58bf15c815d5e2e25b00b51b1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 613,
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+      },
+      "tokenizer.json": {
+        "bytes": 11421896,
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4750,
+        "sha256": "f64d944a98d2d9901581be7a5f36b626ff2dc0d5b7d5dedb412412ca39606df0"
+      },
+      "video_preprocessor_config.json": {
+        "bytes": 913,
+        "sha256": "15bb7c2f2bc95fe9cc3749a4b287872b4886a15e9fcf550a4122a46ae26150bd"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    }
+  },
+  "sources": {
+    "evaluation/run.py": "3f002c4a580c8c9e10f78cd776a7c25ed3bb5a5310d0392fe674a6c410f30d6b",
+    "evaluation/qwen_infer.py": "77ae21ca7f1adda7d74c89660d04df2fce258cbbc1db204411fa2a667062e58c",
+    "evaluation/eval_bbox.py": "4925b45fac84fc434eb12e7508421ef6796f92f7c5c1b12693406f2056637fd0",
+    "evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/visualize.py": "c78e00e5c45a3433ad3fbf17657b35d17df783321e733d2cae7eabcb46dfbe7a",
+    "evaluation/eval_contact.py": "1eab54fe690ef96483863fbd59ee1fb6eaca6cd3ddb714df93a26b2653d6a01e",
+    "evaluation/eval_sam.py": "c38f7df11e2f0a3b763b8416735ca1d7c1e0645639f2eb018a5e5fe23b394772",
+    "evaluation/report.py": "03328f86bdd04e7a0c939d437e38240beaf9ba5f533b656e2190a4ee02bf3c02",
+    "evaluation/compare_labels.py": "1f2e5319247e2efb371e0585e91ec7fe8354c8c821142d813a6889f6dac04aac",
+    "evaluation/eval_grasp.py": "0e251f9091ebc882c22b90155e5693549c56eec7a9bc0a3382070a429c29812d",
+    "evaluation/dataset.py": "72db1f644dc5073159074d114ed99e1dae2e2db4444e1147631539c6ca535da9",
+    "evaluation/suite.py": "8a35754464fa8470d54eb7d1e6ca4e3834ac27bb4680ad5c48a91fdd7c79a1ef",
+    "evaluation/reproduce_clean.sh": "e966982275848c00827ddd74a400f3b73a9499f79c7d534c672ce3d5095a1532",
+    "third_party/sam2/sam2/automatic_mask_generator.py": "66df266dbe14412305ae3398f0ec1bb21b303a93216b102d767e6c4ee5d4c3d7",
+    "third_party/sam2/sam2/__init__.py": "b87ca1e95cd54b81766e8c74acf0e937952639529e40d2b4088693286f49419e",
+    "third_party/sam2/sam2/sam2_video_predictor.py": "912555920a77f72ded07839efa33fcceecc79f3523abbec783f0be46ee2c55c2",
+    "third_party/sam2/sam2/benchmark.py": "9b7a3506b88842ec09031fb7cd0fc1d3fed82e137ce06dbca10495e6c180dda9",
+    "third_party/sam2/sam2/sam2_image_predictor.py": "f13e5f9d94e5c8d9d2c3622dab20c8f334c089ef2ee5ea8e199da7d332b029ba",
+    "third_party/sam2/sam2/build_sam.py": "856d64d71e44407401297b551884fb4cd1aba8082de0ff5fc60fac3dd42f094d",
+    "third_party/sam2/sam2/sam2_video_predictor_legacy.py": "e0c054112f21bfa63620f2026c8bb2e0f4e284b138d09426a08d39f2e882c3f2",
+    "third_party/sam2/sam2/modeling/sam2_base.py": "69a46b44e8625f509791352bd09beaafe589cd7d872721384e63d37f9fdc6e41",
+    "third_party/sam2/sam2/modeling/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "third_party/sam2/sam2/modeling/memory_encoder.py": "73f7089ae5fdacdfcaaf3deca1ca6d9f84d89e7deb9cf97589622a9ef17ba42f",
+    "third_party/sam2/sam2/modeling/memory_attention.py": "07358cb7f58ec3788e88ff4e6415f8a9d628a3963529d6e2c915494a5347c8e2",
+    "third_party/sam2/sam2/modeling/position_encoding.py": "b51404718c0d38f381293c8e5e00a15d129651b7f09b1158002d8974a30967b5",
+    "third_party/sam2/sam2/modeling/sam2_utils.py": "e35bbf13bc2e544a0272cd3f9539af38a752676ac3cd744be31cd8220afee804",
+    "third_party/sam2/sam2/modeling/backbones/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "third_party/sam2/sam2/modeling/backbones/utils.py": "c4a0657db2a92bda2a7ff116cd4017f6b1c59af6408093d8874eb08a0df476ad",
+    "third_party/sam2/sam2/modeling/backbones/hieradet.py": "03785581ca304d0451ae0df7a08ee0bf1e1dbe66fad285066e6b9ffc0d88d64f",
+    "third_party/sam2/sam2/modeling/backbones/image_encoder.py": "16eaad232220386f510ca8dfab8655e63699977149a4daf9ce9c6f374e6777a9",
+    "third_party/sam2/sam2/modeling/sam/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "third_party/sam2/sam2/modeling/sam/transformer.py": "cda19052331e775190ce8b1159efcb828a4632d931a6d8bd4d47109f121782f1",
+    "third_party/sam2/sam2/modeling/sam/mask_decoder.py": "ca3523c58365574faddf1bfb54f374e4b4beba05127185ea2b17d22b916e099a",
+    "third_party/sam2/sam2/modeling/sam/prompt_encoder.py": "4965ccb4a4504aa4d7246b2ad66ffeacd2626415c86a261dc1c65ffd8ae1d40d",
+    "third_party/sam2/sam2/utils/transforms.py": "ba3a64f4600c62f209206a6df3b40e3fcf133edae32fad658831bb0c2a6d1146",
+    "third_party/sam2/sam2/utils/__init__.py": "34bd8069c54764e7b8d73a78905dbe6467140a2f73170875128f6ca4d8cdd0aa",
+    "third_party/sam2/sam2/utils/misc.py": "01600c01c161cd079d7106fb1d4da845cf91aa31ab2bcecaf8cb151b6d6d20a2",
+    "third_party/sam2/sam2/utils/amg.py": "b7b33090e2af72e04dbb815c8f32aff41a4ed1abf9668f62b59f1bdd640ca5d8",
+    "third_party/sam2/sam2/sam2_hiera_l.yaml": "0ee9f2037fd98489212bb0b78a56f33ac82eb177cf5e52c88be3714cb84eea26",
+    "third_party/sam2/sam2/sam2_hiera_t.yaml": "33399c73cd13bbc3d0c1cea843fa2fc255fdb20139fe07f042743e046ac46b6b",
+    "third_party/sam2/sam2/sam2_hiera_b+.yaml": "644d1a9aaa7e14183802246dee4f43627e067d77dd89f1f40d83657db18d038b",
+    "third_party/sam2/sam2/sam2_hiera_s.yaml": "20e0ade957a4ab5e8138c93c346a8d8965c0b00d1a05fa0e79ce477985904188",
+    "third_party/sam2/sam2/configs/sam2.1/sam2.1_hiera_b+.yaml": "37d6c56b07a7f8d08baaa314315c60dc3aabe2edc66cd92bac6d1ed50038e788",
+    "third_party/sam2/sam2/configs/sam2.1/sam2.1_hiera_t.yaml": "f932eac1c6241e910031b2f000a81cd9f8a8d4896e2277ab5ffb721f378b188d",
+    "third_party/sam2/sam2/configs/sam2.1/sam2.1_hiera_s.yaml": "0f36b91e86e58d06c87e42997166212468b88b98b60e4d816d5e4d4d088b6f55",
+    "third_party/sam2/sam2/configs/sam2.1/sam2.1_hiera_l.yaml": "1dbd6cb6dfebeaf588c7006ee222c6efbfa9049a7ad472a3cdfb2f5d919e8107",
+    "third_party/sam2/sam2/configs/sam2/sam2_hiera_l.yaml": "0ee9f2037fd98489212bb0b78a56f33ac82eb177cf5e52c88be3714cb84eea26",
+    "third_party/sam2/sam2/configs/sam2/sam2_hiera_t.yaml": "33399c73cd13bbc3d0c1cea843fa2fc255fdb20139fe07f042743e046ac46b6b",
+    "third_party/sam2/sam2/configs/sam2/sam2_hiera_b+.yaml": "644d1a9aaa7e14183802246dee4f43627e067d77dd89f1f40d83657db18d038b",
+    "third_party/sam2/sam2/configs/sam2/sam2_hiera_s.yaml": "20e0ade957a4ab5e8138c93c346a8d8965c0b00d1a05fa0e79ce477985904188",
+    "third_party/sam2/sam2/configs/sam2.1_training/sam2.1_hiera_b+_MOSE_finetune.yaml": "d96919e157527116c3a80c6ec961151bda98e5eb988ae4dd85be6e7efbd2b51f",
+    "evaluation/results/paper_table4.json": "3732bd9bfdd032a5aadeb4c0f8d1ff42ff93c311a1241b26bd70ed8e79064f43"
+  },
+  "artifacts": {
+    "README.md": "69511490ca0584d9eaeda0f8afadd555eddbc1567c1c6a8f50969130dc79b050",
+    "arxiv_update.tex": "cbc6fcb1ec9e4044411f74d43c54ee1fe8afb80921128a71915e039b82a339e1",
+    "clean_table.tex": "183b811abb628065f560d93fc2108dc5deb9581a69ff0edbcc552276ffab2343",
+    "comparison.csv": "ef2b9027e3cb11255f154267e10e1d21c5d09c84beb018dabcb373564c9f97f2",
+    "paper_comparison.tex": "8f485d654d11b1e0f822f87d8368efdb08f4b938a35bac96f14bfcb5de754709",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_bbox_novel.jsonl.gz": "fb8a519bb01a0a0de8e76c540bd8f2fbe1b768feaee81da75e3534d6c4eafcef",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_bbox_seen.jsonl.gz": "91e2e66312bd44a698d00226f8c1ad6bdae2abe809e615dacdd77bec67a67b1f",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_bbox_similar.jsonl.gz": "b4d24df13eea37fd5aa9a429d04603ffd533fa2cefd9b72185e177929fbc2124",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_sam_novel.jsonl.gz": "8c2b4b2fec71027107c1cb10069c69475aaac1240d11960dd1332a3ab11c5de9",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_sam_seen.jsonl.gz": "ef91b85247f75084d88420387ad50750f9be66a5239eb0182981faa321d54162",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_sam_similar.jsonl.gz": "5c1fc0cd00f012dc0eacad5d5d66e76c9461f938c73f639f55395ee3bce87305",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_7B_bbox_novel.jsonl.gz": "498983871f16829a1c8ec5f74dd95f07326c4b3e3a5128e0d423ba349c3a01de",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_7B_bbox_seen.jsonl.gz": "9a5a4812ce449420b7b9712809adde30f3657e1b895f08210242a36f4be5652d",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_7B_bbox_similar.jsonl.gz": "3a77b17cc346a1e81e05024e1fade04bded49bb041226577a3001edf047ae56c",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_7B_sam_novel.jsonl.gz": "26e97df9a96b3b7e742cba01468701412ff9cf4f0d56cee08875708b4bf4503a",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_7B_sam_seen.jsonl.gz": "3efc9a2e4c6c9125c31508e271a7534181299754fb410d24c2add7b1c3d19f5b",
+    "predictions/GRPO_RealVLG_GraspNet10P_Bbox_7B_sam_similar.jsonl.gz": "348ffd0670b93b6319b35e6e1d11225757f74b095e83d7ac7a960e25185d0c63",
+    "predictions/GRPO_RealVLG_GraspNet10P_Contact_3B_contact_novel.jsonl.gz": "d4840ba25f2c21a968ef2767b785808d1e2fde9b6a95add651e5ae902b44e70d",
+    "predictions/GRPO_RealVLG_GraspNet10P_Contact_3B_contact_seen.jsonl.gz": "2dd0b6bdd95992c65cf3bfc4b1725b2ab771e374bb62afb0c1030953776e381b",
+    "predictions/GRPO_RealVLG_GraspNet10P_Contact_3B_contact_similar.jsonl.gz": "3db2d6ec04c998530d81a55fb6dc6312b8bb4b971a73fa8b309944ecd84b1355",
+    "predictions/GRPO_RealVLG_GraspNet10P_Contact_7B_contact_novel.jsonl.gz": "4ad9964b4e1f4d887dc3656f0f8f583f7358c3b98428a63a5e01fdcd6a85d163",
+    "predictions/GRPO_RealVLG_GraspNet10P_Contact_7B_contact_seen.jsonl.gz": "35b76c36a6049061d62b4b11e5254a22e6a6e4309b0e04f40c3ec1f99847936c",
+    "predictions/GRPO_RealVLG_GraspNet10P_Contact_7B_contact_similar.jsonl.gz": "4f4fad7e789acccb9093330994610f314b14d0e3f00a4c76724df08869ede831",
+    "predictions/GRPO_RealVLG_GraspNet10P_Grasp_3B_grasp_novel.jsonl.gz": "bf1dd8fdbf23a6eb863cdeb0cb61cefa484fcb01f6aacc08fd557cf89be6ba22",
+    "predictions/GRPO_RealVLG_GraspNet10P_Grasp_3B_grasp_seen.jsonl.gz": "baf4d1ec42d3bb50f6dfb0efd1f600a2be5e03451006c153017dae512934d282",
+    "predictions/GRPO_RealVLG_GraspNet10P_Grasp_3B_grasp_similar.jsonl.gz": "e05e08912969df8c0d1b3d2e8266bd64a0437bc8675f543e3be7a850b300c5ac",
+    "predictions/GRPO_RealVLG_GraspNet10P_Grasp_7B_grasp_novel.jsonl.gz": "4949259a7ab25a11c9d421b8be1125ba25e316bff7b6d80336e3c9c1ed9cc542",
+    "predictions/GRPO_RealVLG_GraspNet10P_Grasp_7B_grasp_seen.jsonl.gz": "35cb96d834afdd181780ba7243d6f15204f3cd41acb1836adf4214ff062ff741",
+    "predictions/GRPO_RealVLG_GraspNet10P_Grasp_7B_grasp_similar.jsonl.gz": "ccf2961582474cc67ee85042a507e5e8bc7c7af22193e9a6b68b0800137f60ed",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_3B_bbox_novel.jsonl.gz": "b25b784526e43251091e7eff77c3816026ac842d204dc3d4fe50005bf43b6a8d",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_3B_bbox_seen.jsonl.gz": "2e2bde72bad2db9f398aa87fdeecc7cad6caa9c9af81f4b1a330b45792f78f90",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_3B_bbox_similar.jsonl.gz": "ecc268a24578576cac4eacee04aa18077745baa5e255c1030359daa0b8752a1a",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_3B_sam_novel.jsonl.gz": "01dafb10fcc6c2bb28a7809e9e6b5a3cefda01eeffb52279b0ac03a9f0314ab1",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_3B_sam_seen.jsonl.gz": "7089643330829ccd8ecfb6eef1b37e7bcd9de6bc461056cf8b7fcdcb9288923a",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_3B_sam_similar.jsonl.gz": "fe4e1529587321ea457ff5a04d56807215cb80134dbfc74be80c47191e58d074",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_7B_bbox_novel.jsonl.gz": "7281082f6d0ef5a3a411d934967a49e114cf2a43788361ebc9c6ea235f14e1b7",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_7B_bbox_seen.jsonl.gz": "c3ceb44faf1b114e703fb5c09dc82b4d0f8883010c0512c6670386682ae05ab1",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_7B_bbox_similar.jsonl.gz": "d30016908e513e71e6980cd49443bd8bb0db6e6f52223d6b32ea0217a786be33",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_7B_sam_novel.jsonl.gz": "57ac55ed346a93afa21a46f1b61304e064ea2daa2b8c0e55908664a9d1d53d99",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_7B_sam_seen.jsonl.gz": "1cf6e717c53297444f2856f374dae95766aacbd627b04b756e639d2ff6fbac24",
+    "predictions/GSPO_RealVLG_GraspNet10P_Bbox_7B_sam_similar.jsonl.gz": "5791f1735244a52d44f4adfc499bda4532463d5b9b6c8330f3ba45b8f8b5cd4b",
+    "predictions/GSPO_RealVLG_GraspNet10P_Contact_3B_contact_novel.jsonl.gz": "79b1d7041fff1f68353e9d1fd3017428bb53ddcece01ef9e41fb5e53379dc27c",
+    "predictions/GSPO_RealVLG_GraspNet10P_Contact_3B_contact_seen.jsonl.gz": "23d8a2ba01b5084a1284496220e9da615539f45fbf4923af925eda0b2fc2de19",
+    "predictions/GSPO_RealVLG_GraspNet10P_Contact_3B_contact_similar.jsonl.gz": "693016f36b6b199ff4cdf11d03cd5763cd89c226285dbf3a2f0b2a4aa4d7884a",
+    "predictions/GSPO_RealVLG_GraspNet10P_Contact_7B_contact_novel.jsonl.gz": "1191c7fe82488c7eb940abc1d996adefee7afd706890bb76c08764a11c173b53",
+    "predictions/GSPO_RealVLG_GraspNet10P_Contact_7B_contact_seen.jsonl.gz": "14520003420389f8109b52559b210a3914ee805f2ea35ec51a4da5caa270eaa4",
+    "predictions/GSPO_RealVLG_GraspNet10P_Contact_7B_contact_similar.jsonl.gz": "43b0b9675eabdc01b189db641b508916b243c5d6fc0eceaaea8e25d2950bb684",
+    "predictions/GSPO_RealVLG_GraspNet10P_Grasp_3B_grasp_novel.jsonl.gz": "a8f7e4707cf5604679d9b5ebfb3b48e4568fa8c0ee8ad4433eb810697eeb44d0",
+    "predictions/GSPO_RealVLG_GraspNet10P_Grasp_3B_grasp_seen.jsonl.gz": "a4432dcb71799ab9fbc86c0d17d49fb09e684c3ba73dc5d9c9109faa5a5a5952",
+    "predictions/GSPO_RealVLG_GraspNet10P_Grasp_3B_grasp_similar.jsonl.gz": "15741d73ce73e6407bc2153210411b14ada79230656489265292ab91a43d2b4d",
+    "predictions/GSPO_RealVLG_GraspNet10P_Grasp_7B_grasp_novel.jsonl.gz": "dad7d4959c2f33e676b6bc176ee03328de9d5f56996ecade0fafd20c604e9397",
+    "predictions/GSPO_RealVLG_GraspNet10P_Grasp_7B_grasp_seen.jsonl.gz": "2c5a1e1a0d8d90b0c571b980cd8c4b378d86a4e77887d0dd5858f172e7f23240",
+    "predictions/GSPO_RealVLG_GraspNet10P_Grasp_7B_grasp_similar.jsonl.gz": "f155f99551991edce79cc832365c3fc76fa24b7631113697e350aac1ea2922d4",
+    "results.json": "4ce5efcb0a0efb2c24f7584adbbeec287657c48d19ed3310ec7487f854fdb560",
+    "vision_cache_validation.json": "0373f10b7dc57ceffc953318a7a0043ea1e90491931896c21f0aad11a564da16"
+  },
+  "sam_checkpoint": {
+    "name": "sam2.1_hiera_large.pt",
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+  },
+  "source_commit": "8912a7530f99072434151c0d800fe21c80c2c44d",
+  "hardware": {
+    "gpu_names": [
+      "NVIDIA GeForce RTX 3090",
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "cuda": "12.4"
+  },
+  "opencv_version": "4.11.0",
+  "original_metadata": {
+    "metadata/kinect/scene_0100/0000.json": "5028950fa6791cb7d773df03925fa301e8ebec7a1eba9535b42f3fc07cb83db2",
+    "metadata/kinect/scene_0101/0000.json": "403bcb99ffc63ebe81cbdeb0e8e8e7af5d5c8f4b74a1136d8910e3c51816c9ee",
+    "metadata/kinect/scene_0102/0000.json": "ada8f74a836a81f458c187ff6649e6a011f0d114979965f377f60b3681edc84b",
+    "metadata/kinect/scene_0103/0000.json": "eddb0fdffc823dee7ac04d50a36473dc8758032599f703e46aae9208d0f7566a",
+    "metadata/kinect/scene_0104/0000.json": "485cd15712498e2c610d4fa6a767410cecad7c94a44d5ab0a6ae3888a5c14232",
+    "metadata/kinect/scene_0105/0000.json": "e26000378e168b2aae1d9c15c08cdb324ee2c7d07f45c1a8dc4a7663c1c44179",
+    "metadata/kinect/scene_0106/0000.json": "8768c7296e819962786c975405aede79a72bf5167ca712ce53221d86cf21252e",
+    "metadata/kinect/scene_0107/0000.json": "ab732b8bed8bac15a3a5d9734e5031f531d834f1b5890be93d2dc6c360e111ed",
+    "metadata/kinect/scene_0108/0000.json": "033be8938f9713c467298e17d97445891fccb51328e3e9c214f7ac351d8e2b47",
+    "metadata/kinect/scene_0109/0000.json": "c26d8fd2e8dff5767153b1401d022738ef20f7ae2b19b6ce9d5df45a7f6848de",
+    "metadata/kinect/scene_0110/0000.json": "01024daaf64c1997885a06f279549da3872de1d9d23cf85751bf640267a51958",
+    "metadata/kinect/scene_0111/0000.json": "04d9baa499da32d860667c4d1193c50f5d69fcec960326add8bd6527a251f858",
+    "metadata/kinect/scene_0112/0000.json": "9eb4e0627bfe5dc7f2d7cdf080e86a0f7bdc61a990a1d505ee6ee245ed88f8d0",
+    "metadata/kinect/scene_0113/0000.json": "7a905d6518c4376e2e18a540c684641ec7a795793e3e437f203ca31d9ea05999",
+    "metadata/kinect/scene_0114/0000.json": "217a915e2532c560412b77c461fcb38ed425e24a5481accfa644d415559c5c6a",
+    "metadata/kinect/scene_0115/0000.json": "a3b98ca4b88cd16d9eed02bf91e9cf215b3773039fcac4726f77ee75916b58d0",
+    "metadata/kinect/scene_0116/0000.json": "b8814977e10de4f1b0b57f35c0271269858503594cdf1190b41bb649c44b9724",
+    "metadata/kinect/scene_0117/0000.json": "4ed2c4a5b98c081c18b0b4888adb1eb915bb632c97117c35063a3433f9681dc6",
+    "metadata/kinect/scene_0118/0000.json": "2ab332d0ebdda70157f0f6252201d3526910c62205f2ba0fc7b844c2c01b63bd",
+    "metadata/kinect/scene_0119/0000.json": "6b18576b7eb8ce0ed3ce639ff507ccf6bc67198b41eeebe01c37b3ba6b6c08ca",
+    "metadata/kinect/scene_0120/0000.json": "fc3bb73d6892caf2f16254eaf279ba5e82da92f704c162bef71f036423cdbbe4",
+    "metadata/kinect/scene_0121/0000.json": "79f0fb2d4523fc46a20a7e7464af99138794a7b99d4ff1fcf4907d79c9005f5a",
+    "metadata/kinect/scene_0122/0000.json": "657a169b94e1fa505e3ac21ba44cb5fc9c9fa575da69f5162788eaf00ea396ba",
+    "metadata/kinect/scene_0123/0000.json": "c93b661174c857d4467460c42d178d07389506d3de783db0ddfc1ad7365a227a",
+    "metadata/kinect/scene_0124/0000.json": "b4e97846a3548a298ff9e4a9f1eaf2a8f913b17e9224b2f77c6ed42ec996ebaf",
+    "metadata/kinect/scene_0125/0000.json": "a594ba71eabd02924a403ad7eedcc2af5d16b95a583dd8fbfe711d64eb355aa5",
+    "metadata/kinect/scene_0126/0000.json": "0b393e885e5101e1f6bf14598ac55f8ea5da839f809b910429c9e17aa5cc3fcd",
+    "metadata/kinect/scene_0127/0000.json": "16380042e38b7023da1e9f3158d23874ccfcb43117d20a913c037ad4fc4f9d01",
+    "metadata/kinect/scene_0128/0000.json": "d7fd83d5f8e96b35bfc8520f1a4219d2432e5be1cc3fdef0d0bfc479d9a13ed0",
+    "metadata/kinect/scene_0129/0000.json": "c30dcfb3ed36c43116538fa14305f072500fb46a3024e24cb2dda168a0e6a851",
+    "metadata/kinect/scene_0130/0000.json": "45521dc0a788fafe5639c6703adafd080d22eb34d23f58b1c5685f3ca52b76a1",
+    "metadata/kinect/scene_0131/0000.json": "a2621c4cb5739accb67c4c3286b83fabbba93538dc5748841b7f4c1e9389e1a1",
+    "metadata/kinect/scene_0132/0000.json": "ed920bfeeca254323d836bbb2bd973380906dd84b320e61b3f745f99efca46fb",
+    "metadata/kinect/scene_0133/0000.json": "c487d4a83e74fba2a08d8440a3a9e2e79161a3285a2cf607cd690c12b26d7b9d",
+    "metadata/kinect/scene_0134/0000.json": "b27abd42e96cfbe26ba8def6c67026a1f73d1f58b6544736b14ef30a1fc73828",
+    "metadata/kinect/scene_0135/0000.json": "67eeea898a6790b8e2761e541f35e28f5aa3ffacb3ee307ba3c3b6da813641e8",
+    "metadata/kinect/scene_0136/0000.json": "4e4f0d5b6c2827d6fe7c7bf135f76c77d65c4d41c055d22ba48eb579bb7819bc",
+    "metadata/kinect/scene_0137/0000.json": "28d73464b4102ebdd3211f59b9adb79a9b6f0aace79f5ab922c829f185916762",
+    "metadata/kinect/scene_0138/0000.json": "0534df2a033cd8fec393888d3451d5060b970649be54dc5c94ad5dc69f905aec",
+    "metadata/kinect/scene_0139/0000.json": "a3e2e848a3a90e1146c64bcd2000441862e308062c28424ff43be359b8ed94be",
+    "metadata/kinect/scene_0140/0000.json": "ea2312e1a240ae4d948c088d6de0be91ea7b1deeae18a562aa3dd4ccdc5671cf",
+    "metadata/kinect/scene_0141/0000.json": "3d04b88950de10d0be9f6996ba3e51654986dc49a43cbcb28623301ea5b52782",
+    "metadata/kinect/scene_0142/0000.json": "0bc8443ffb19b37b795109f074bb9babfdc0cb3c39cacb3b458af4dcdcd49212",
+    "metadata/kinect/scene_0143/0000.json": "36893d7d48f213bf47a546eb476d5571972093918bad7dd317e683f5b3e98f6e",
+    "metadata/kinect/scene_0144/0000.json": "ae49db0b8e5c2adb4cc7f1a7b72c365b7933c82c8d8277f9fdab55d637d56c80",
+    "metadata/kinect/scene_0145/0000.json": "508567007ea94d0e1349698c15c60549f4fbb207174e3c8ab86f85432c384e19",
+    "metadata/kinect/scene_0146/0000.json": "c48de63a0a0489a9b20fc09227a2150067cde8d4991785eb8bacb73aeb107fa5",
+    "metadata/kinect/scene_0147/0000.json": "b9c93723298b3720d0efe9e22dbc76f1e8887b5b752895007b097513ea5dce28",
+    "metadata/kinect/scene_0148/0000.json": "9c00c0d31e4835d805d310af6f4b7542f18f9d986260786624d5fbcb63aaaaa8",
+    "metadata/kinect/scene_0149/0000.json": "21925d14e2a8f4ab77e4214dcca88a7463577319f5dcfd1b009cab98d1fa870a",
+    "metadata/kinect/scene_0150/0000.json": "e50ddba3f85bf0c4a4bd0ace6ebbaa0c4b5af125e71c464b078572232fd0d746",
+    "metadata/kinect/scene_0151/0000.json": "0a8d530d7a62edef7d9a9988ce9abeaf4c2cd39f3196417c3a34c3e8182c0941",
+    "metadata/kinect/scene_0152/0000.json": "343acf867eefc058619aa657ef6f5608bf287f51298dd083744206f85811e172",
+    "metadata/kinect/scene_0153/0000.json": "1d76c969d4cb71fb1d810d26e4e19b0b52a6eb053814036e8c5c2772fe05dac1",
+    "metadata/kinect/scene_0154/0000.json": "06b92db8fa0d5107cca7cb3c78ba0463ce5fb71ed4e7d57ec3f73ee683b89024",
+    "metadata/kinect/scene_0155/0000.json": "923221fed0ed33a95f29caa83dc1154e61271bce84b4cc6996e4ac7664ea989c",
+    "metadata/kinect/scene_0156/0000.json": "af71257df3026f4e9a8e6cd2c1b6b0f38d85cce6da77020a7fafaa673a47cf09",
+    "metadata/kinect/scene_0157/0000.json": "1521823901a6130bbaf40e0496555a3978b06346c9e59821190b4ed78a62019e",
+    "metadata/kinect/scene_0158/0000.json": "6f83803141645543ba4e5da554566f80d3974a4edf27ec3d1ea57bc587e96395",
+    "metadata/kinect/scene_0159/0000.json": "4d744cb17bc12ccf321ab3cbdbb495890e1cbc79f8cd60f7c5693330046f2a43",
+    "metadata/kinect/scene_0160/0000.json": "58c80b86e4a15e86cf3f7ad57d85a8f66cc0c74fa76b311c5f5aa3ff00bd6f20",
+    "metadata/kinect/scene_0161/0000.json": "54ff3436740764ff3eb2458b632b0421a577772457715627c1ad6a93d7d20326",
+    "metadata/kinect/scene_0162/0000.json": "f4e027e022cdfae3a18d81485a943f0184e0ba17ad0560e53496c77b25e3ab9a",
+    "metadata/kinect/scene_0163/0000.json": "241852eb6d440ef95a7872e40c611e52c03ea8c412bf7d9cd5f015be39da90aa",
+    "metadata/kinect/scene_0164/0000.json": "d29ed5d3d33864167b89621e5578eda84714a422fd2603a90ed968993736197c",
+    "metadata/kinect/scene_0165/0000.json": "dce4e1767e89f44f17fc0cfeb3e1fced98e806ef71fd753de3d6511dd4072f61",
+    "metadata/kinect/scene_0166/0000.json": "47973aa2c9a864ea2d54d8f24049937e8d8e82f2e738fedf104e4e1d9051ace4",
+    "metadata/kinect/scene_0167/0000.json": "793f50d89aaf0d23a174f9d6a5b14b21acf5f93da83a3a5a87e1ff1cf03c013b",
+    "metadata/kinect/scene_0168/0000.json": "d04c061ab47c67fa10081d5bceb1be2697fa797f1b80e97dd129df3dd79545d6",
+    "metadata/kinect/scene_0169/0000.json": "45530c8754b2e2f520727ef5e41a8e93f017ea264af3e6867311d0e862e80fae",
+    "metadata/kinect/scene_0170/0000.json": "83c381b1a6118773b8cc059eb8d6d2eb27af30da13039288ee4201b550ad5c3a",
+    "metadata/kinect/scene_0171/0000.json": "f164e8728722432f3940f14039a15bfc8ca2d818d1566e3fff39e43ec23c4fcb",
+    "metadata/kinect/scene_0172/0000.json": "dce189629a159edfa3e2a863bee617a9d80eb30336d75580d98353444ab1db84",
+    "metadata/kinect/scene_0173/0000.json": "f5508eb25f51e9f4e5243ac04e8405fa1c87ac7a54f38ff3026d7d4b41db7072",
+    "metadata/kinect/scene_0174/0000.json": "3dd921ec30728f31d5f034cbd85197d1d255af4b6da9e7689f6893500e54c56f",
+    "metadata/kinect/scene_0175/0000.json": "f28077d85a996d2ca1f9ee170f2ea5c5cf327e0c34752d7a65fd94b1f840598c",
+    "metadata/kinect/scene_0176/0000.json": "fab14705b3d5571124165eb76e9dae9c7450cd34317f2143b4a25c34954cf866",
+    "metadata/kinect/scene_0177/0000.json": "174b6edae8928a4fa621ba938fe94c5c2dba8fe7d6f3306768728525357668dd",
+    "metadata/kinect/scene_0178/0000.json": "aca50c93256e7fa9c5991a9a9243282e3542b31d75a39addccd787d70a23e3cc",
+    "metadata/kinect/scene_0179/0000.json": "c0f32d4a0f6e361cda7e671d103a673f16fbaa92db0bc69167762bdba7114ae3",
+    "metadata/kinect/scene_0180/0000.json": "86f1b5eb0234433f4cf2b03ecc45b7a55b99210985d1525094e2d3e3836bdc3d",
+    "metadata/kinect/scene_0181/0000.json": "f3991e10a3d6129336b338f061fef6b8acc2ef06b503a9e7d6af8c395fe20530",
+    "metadata/kinect/scene_0182/0000.json": "fdb02b83491f3728c959ea69e4a17000c7bcb47560bb1609ca089fac1be58ce7",
+    "metadata/kinect/scene_0183/0000.json": "11f464588f8808d9838d5fdd61d4b3eb444167703140781d9786e9560557fc9a",
+    "metadata/kinect/scene_0184/0000.json": "a2c00b39ac5aaf37cf566b532c5e580c3d4af8cc3b031ca727cfea483f00a1d2",
+    "metadata/kinect/scene_0185/0000.json": "e464f70fac5a7798e2b64275a5992c6caefed0db7883730783b3d557c500cb8a",
+    "metadata/kinect/scene_0186/0000.json": "6ea5068353f86015998e8beccc596f5908ca9c6bb8ddeb17085919b6e6d2b1ee",
+    "metadata/kinect/scene_0187/0000.json": "ab10b11fc5b20628f3d58486b45ff4984914312e6f0734c4f51fd993422c0a6e",
+    "metadata/kinect/scene_0188/0000.json": "599c0122b700adaf0795bf9c9cb94cb7616ac96d67760816e9a8d4b841b70598",
+    "metadata/kinect/scene_0189/0000.json": "4e9732e63ffb173cb51079e7cf287f9052abaa6d58182554f2f1e4ecb8a94157"
+  },
+  "populations": {
+    "seen": {
+      "original_objects": 253,
+      "clean_objects": 230,
+      "original_pairs_on_retained": 4593,
+      "clean_pairs": 3302
+    },
+    "similar": {
+      "original_objects": 235,
+      "clean_objects": 208,
+      "original_pairs_on_retained": 4125,
+      "clean_pairs": 3094
+    },
+    "novel": {
+      "original_objects": 164,
+      "clean_objects": 89,
+      "original_pairs_on_retained": 1747,
+      "clean_pairs": 1299
+    }
+  }
+}

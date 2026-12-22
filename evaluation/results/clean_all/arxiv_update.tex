@@ -1,0 +1,47 @@
+% Paste into the revised manuscript. Requires booktabs.
+\paragraph{Evaluation on the cleaned release.}
+We evaluate all 12 released RealVLG-R1 checkpoints without retraining on
+RealVLG-11B-Clean. We retain the released Kinect evaluation protocol: frame
+0000 from scenes 0100--0129 (Seen), 0130--0159 (Similar), and 0160--0189 (Novel).
+After cleaning, these splits contain 230, 208, and 89 referring instructions,
+respectively, across 90 RGB frames. These counts describe the evaluated slice,
+not the entire cleaned dataset. We use greedy decoding with a 512-token limit.
+Images are encoded independently, and image features are cached across referring
+instructions for the same frame; image resolution and model weights are unchanged.
+We report accuracy over structurally valid outputs and validity over all
+instructions; supplementary machine-readable results also count invalid
+outputs as zero. Grasp and contact accuracy use IoU $>0.25$ and angular
+error $<30^\circ$ modulo $180^\circ$. Grasp rectangles have fixed depth 40 px,
+and contact rectangles have fixed depth 80 px.
+
+\begin{table*}[t]
+\centering
+\small
+\input{clean_table.tex}
+\caption{Released checkpoints evaluated on RealVLG-11B-Clean (percent).
+Bbox entries are GIoU / legacy center-distance IoU / validity;
+Grasp and Contact entries are mIoU / grasp accuracy / validity.
+SAM entries are mask mIoU / F1 / validity, obtained by passing each Bbox
+checkpoint's saved predictions to frozen SAM2.1 Hiera Large. Segmentation
+references are SAM2 pseudo-labels, so these scores do not establish accuracy
+against independently annotated human masks. The legacy center-distance IoU
+omits the aspect-ratio term of canonical Complete IoU. Mask F1 and mIoU are
+reported separately from the original paper's F-beta and S-alpha.}
+\label{tab:realvlg-clean}
+\end{table*}
+
+\paragraph{Comparison with the original benchmark.}
+Cleaning changes both the retained population and reference annotations.
+Consequently, differences from the original Table~4 must not be interpreted
+as changes in model capability. We additionally rescore identical predictions
+on the retained instructions using their original annotations, holding the
+model, images, prompts and outputs fixed to isolate the effect of label changes.
+Differences from the original paper additionally reflect the inference protocol,
+including independent image encoding, prompts, decoding and parsing.
+The paired results and original-paper comparisons are provided with the
+public evaluation artifacts. This evaluation does not retrain the models on
+the cleaned annotations or rerun closed-source, base-model or SFT baselines.
+The main cleaned table accepts any reference that jointly meets the IoU and
+angular thresholds, using degrees consistently. For historical comparison,
+we separately reproduce the original scorer's maximum-IoU-reference matching
+and automatic radians heuristic, labeled \texttt{gacc\_best\_iou\_legacy}.

@@ -202,9 +202,11 @@ Run from the repository root with Python 3.10+. For a standalone evaluation envi
 
 ```bash
 pip install "transformers==4.53.3" "accelerate>=1.9" pillow opencv-python-headless numpy orjson pyarrow
-# Optional for SAM2
-pip install -e third_party/sam2
+# Optional for the vendored SAM2 inference code
+pip install hydra-core iopath
+export PYTHONPATH="$PWD/third_party/sam2${PYTHONPATH:+:$PYTHONPATH}"
 python -m unittest discover -s tests -p test_realvlg.py
+python -m unittest discover -s tests -p test_evaluation_report.py
 ```
 
 Set the paths to extracted data and [model directories](https://modelscope.cn/datasets/cslinfeili/RealVLG-Benchmark/files). The same commands accept the original or cleaned data root. Use a distinct output directory for each version.
@@ -227,30 +229,48 @@ The default GraspNet protocol uses frame 0000 in scenes 100–129 (Seen), 130–
 
 Results under `OUTPUT/MODEL/TASK/CAMERA/` include per-object JSONL and split summaries. Each new run replaces the same split's files. The runner uses greedy decoding, SDPA and left padding. It counts unparseable predictions as zero and reports valid rate separately. The paper reports metrics on valid predictions. Box metrics include IoU, GIoU and the repository's center-distance approximation (`ciou_legacy`). SAM2 returns mask IoU and F1. For grasp and contact we report maximum polygon IoU and success if any one reference has IoU > 0.25 and angular error < 30° modulo 180°. Grasp depth is 40 px and contact rectangles use 80 px depth.
 
-### 3B checkpoint results on Kinect
+### All released checkpoints on RealVLG-11B-Clean
 
-We evaluated the released weights without retraining. Entries are percentages ordered **Seen / Similar / Novel**. The first column of scores comes from [Table 4 of the paper](https://arxiv.org/pdf/2603.14880). The two right columns rescore identical predictions on the same 230 / 208 / 89 retained instructions. This isolates the effect of changing reference annotations.
+All **12 released checkpoints** (GRPO/GSPO, 3B/7B, Bbox/Grasp/Contact) have been evaluated without retraining, together with **four Bbox + SAM2.1 Hiera Large pipelines**. This follows the paper's Kinect test protocol: frame 0000 from 90 GraspNet scenes, with **230 / 208 / 89** retained instructions in Seen / Similar / Novel. It evaluates the benchmark test slice, not every frame or source in the cleaned release.
 
-| Checkpoint and metric | Paper, original benchmark | Original labels on retained rows | Clean labels on retained rows |
-|---|---:|---:|---:|
-| GSPO box GIoU | 87.7 / 84.6 / 78.0 | 90.2 / 86.1 / 84.4 | 78.7 / 75.6 / 74.6 |
-| GRPO grasp mIoU | 34.7 / 28.2 / 16.3 | 36.6 / 30.9 / 26.7 | 34.3 / 29.4 / 25.5 |
-| GRPO grasp gAcc | 40.3 / 31.9 / 17.1 | 45.7 / 40.4 / 39.3 | 40.9 / 37.0 / 37.1 |
-| GRPO contact mIoU | 51.9 / 47.8 / 26.9 | 54.1 / 52.6 / 45.9 | 51.8 / 51.1 / 43.1 |
-| GRPO contact gAcc | 33.2 / 31.9 / 20.2 | 47.0 / 46.6 / 49.4 | 46.1 / 44.2 / 46.1 |
+Scores below are percentages on **valid outputs**, matching the paper's accuracy denominator. The [full report](evaluation/results/clean_all/README.md) includes validity rates, all-instruction scores (invalid outputs count as zero), paired original-label rescoring, and comparisons against [paper Table 4](https://arxiv.org/html/2603.14880v1#S5.T4).
 
-On Seen, replacing the source boxes with tight mask boxes lowers GIoU by 11.5 percentage points with predictions fixed. Removing references also reduces the number of accepted grasp matches. Comparisons with paper scores additionally reflect sample selection, prompting and scoring conventions. The paired runs used `--batch-size 6`, PyTorch 2.5.1, Transformers 4.53.3 and the commands above. All predictions parsed except one Similar grasp (207/208 valid).
+| Task and metric | Checkpoint | Seen | Similar | Novel |
+|---|---|---:|---:|---:|
+| Bbox GIoU | GRPO_3B | 77.0 | 77.4 | 79.9 |
+| Bbox GIoU | GSPO_3B | 78.8 | 75.2 | 76.0 |
+| Bbox GIoU | GRPO_7B | 77.9 | 76.4 | 83.8 |
+| Bbox GIoU | GSPO_7B | 78.7 | 78.3 | 83.5 |
+| SAM mask mIoU / F1 | GRPO_3B | 85.1 / 90.3 | 86.4 / 91.3 | 84.2 / 90.1 |
+| SAM mask mIoU / F1 | GSPO_3B | 85.7 / 91.0 | 84.1 / 88.8 | 81.7 / 87.3 |
+| SAM mask mIoU / F1 | GRPO_7B | 85.3 / 90.6 | 85.4 / 89.9 | 85.8 / 91.6 |
+| SAM mask mIoU / F1 | GSPO_7B | 85.9 / 91.3 | 86.8 / 91.5 | 86.5 / 92.5 |
+| Grasp mIoU / gAcc | GRPO_3B | 34.5 / 43.9 | 30.3 / 38.3 | 24.7 / 34.8 |
+| Grasp mIoU / gAcc | GSPO_3B | 28.2 / 36.5 | 27.0 / 33.7 | 24.4 / 19.1 |
+| Grasp mIoU / gAcc | GRPO_7B | 30.8 / 39.1 | 28.8 / 36.4 | 27.7 / 40.2 |
+| Grasp mIoU / gAcc | GSPO_7B | 33.1 / 36.5 | 28.7 / 32.7 | 26.4 / 31.5 |
+| Contact mIoU / gAcc | GRPO_3B | 51.7 / 46.5 | 51.0 / 44.2 | 43.3 / 48.3 |
+| Contact mIoU / gAcc | GSPO_3B | 50.1 / 40.4 | 49.1 / 41.3 | 44.3 / 39.3 |
+| Contact mIoU / gAcc | GRPO_7B | 53.2 / 47.8 | 52.1 / 46.6 | 46.1 / 41.6 |
+| Contact mIoU / gAcc | GSPO_7B | 54.2 / 51.3 | 53.1 / 48.1 | 45.7 / 53.9 |
 
-Using the predicted GSPO boxes with SAM2.1 Hiera Large gave mask mIoU **85.7 / 84.4 / 80.7** and F1 **91.0 / 89.2 / 86.2** against GraspNet SAM2 pseudo-labels. The paper reports different segmentation metrics. See [machine-readable results](evaluation/results/kinect_3b.json).
+Clean-versus-paper differences reflect both changed test populations/targets and inference/scoring conventions. They do not establish a change in model capability. Paired original/clean scores use **identical saved predictions on identical retained rows** to isolate annotation effects. Current `gacc` accepts any reference meeting both thresholds; the historical maximum-IoU-reference matcher and radians heuristic are separately reported as `gacc_best_iou_legacy` for paper comparisons. SAM mask mIoU/F1 and `ciou_legacy` have different definitions from paper F-beta/S-alpha and cIoU, so no direct deltas are calculated for those metrics.
 
-To rescore the saved predictions with both label versions, keep the original GraspNet ZIP available and run
+The complete suite uses greedy decoding, a 512-token limit, and independent image encoding with a two-frame feature cache. Independent encoding can yield different answers from joint batch encoding; the [six-request validation](evaluation/results/clean_all/vision_cache_validation.json) records this explicitly. Tested dependencies, per-run batch sizes, data/model/source SHA-256 hashes and hardware are recorded in the [manifest](evaluation/results/clean_all/manifest.json).
+
+To reproduce all released checkpoints with two GPUs (3B batch size 6, 7B batch size 4):
 
 ```bash
-python -m evaluation.compare_labels /path/to/GraspNet_VLG.zip \
-    "outputs/clean/$(basename "$bbox")/bbox/kinect" \
-    "outputs/clean/$(basename "$grasp")/grasp/kinect" \
-    "outputs/clean/$(basename "$contact")/contact/kinect"
+# Install the evaluation dependencies above and obtain the original ZIP for paired rescoring.
+PYTHON=python GPU_3B=0 GPU_7B=1 bash evaluation/reproduce_clean.sh \
+    /path/to/clean/GraspNet_VLG /path/to/RealVLG-Benchmark \
+    /path/to/original/GraspNet_VLG.zip \
+    third_party/sam2/checkpoints/sam2.1_hiera_large.pt
 ```
+
+Completed inference runs are reused after sample-identity and run-setting checks. SAM masks are regenerated from the saved box predictions. Results are audited and exported automatically to `evaluation/results/clean_all/`.
+
+For manuscript updates, use [arxiv_update.tex](evaluation/results/clean_all/arxiv_update.tex) with [clean_table.tex](evaluation/results/clean_all/clean_table.tex); [paper_comparison.tex](evaluation/results/clean_all/paper_comparison.tex) supplies the historical comparison table. The release also includes [comparison.csv](evaluation/results/clean_all/comparison.csv), [results.json](evaluation/results/clean_all/results.json), and [48 compressed per-object prediction files](evaluation/results/clean_all/predictions). Base-model, SFT and closed-source baselines have not been rerun.
 
 ## Inference
 
