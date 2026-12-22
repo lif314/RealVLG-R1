@@ -396,7 +396,10 @@ def main():
         python=platform.python_version(),
         packages={
             p: importlib.metadata.version(p)
-            for p in ("torch", "torchvision", "transformers", "accelerate", "numpy", "pillow")
+            for p in (
+                "torch", "torchvision", "transformers", "accelerate", "numpy", "pillow",
+                "tokenizers", "huggingface-hub", "safetensors", "hydra-core", "iopath",
+            )
         },
         data={},
         checkpoints={},
