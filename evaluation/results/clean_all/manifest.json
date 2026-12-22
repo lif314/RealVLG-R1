@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-22T04:34:59.591162+00:00",
+  "created_at": "2026-12-22T04:37:48.868519+00:00",
   "dataset": "3David14/RealVLG-11B-Clean",
   "camera": "kinect",
   "frame": "0000",
@@ -1485,7 +1485,7 @@
     "evaluation/visualize.py": "c78e00e5c45a3433ad3fbf17657b35d17df783321e733d2cae7eabcb46dfbe7a",
     "evaluation/eval_contact.py": "1eab54fe690ef96483863fbd59ee1fb6eaca6cd3ddb714df93a26b2653d6a01e",
     "evaluation/eval_sam.py": "c38f7df11e2f0a3b763b8416735ca1d7c1e0645639f2eb018a5e5fe23b394772",
-    "evaluation/report.py": "03328f86bdd04e7a0c939d437e38240beaf9ba5f533b656e2190a4ee02bf3c02",
+    "evaluation/report.py": "c2c263769c9c10d60c1ca4460113752e27a8403d483c19bf9dbcf561db2ea6b5",
     "evaluation/compare_labels.py": "1f2e5319247e2efb371e0585e91ec7fe8354c8c821142d813a6889f6dac04aac",
     "evaluation/eval_grasp.py": "0e251f9091ebc882c22b90155e5693549c56eec7a9bc0a3382070a429c29812d",
     "evaluation/dataset.py": "72db1f644dc5073159074d114ed99e1dae2e2db4444e1147631539c6ca535da9",
@@ -1535,7 +1535,7 @@
     "README.md": "69511490ca0584d9eaeda0f8afadd555eddbc1567c1c6a8f50969130dc79b050",
     "arxiv_update.tex": "cbc6fcb1ec9e4044411f74d43c54ee1fe8afb80921128a71915e039b82a339e1",
     "clean_table.tex": "183b811abb628065f560d93fc2108dc5deb9581a69ff0edbcc552276ffab2343",
-    "comparison.csv": "ef2b9027e3cb11255f154267e10e1d21c5d09c84beb018dabcb373564c9f97f2",
+    "comparison.csv": "ecee531f7ee1f63dabce450068a07a21d1ba0f437be97746dd209ad0daba7cbe",
     "paper_comparison.tex": "8f485d654d11b1e0f822f87d8368efdb08f4b938a35bac96f14bfcb5de754709",
     "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_bbox_novel.jsonl.gz": "fb8a519bb01a0a0de8e76c540bd8f2fbe1b768feaee81da75e3534d6c4eafcef",
     "predictions/GRPO_RealVLG_GraspNet10P_Bbox_3B_bbox_seen.jsonl.gz": "91e2e66312bd44a698d00226f8c1ad6bdae2abe809e615dacdd77bec67a67b1f",
@@ -1592,7 +1592,7 @@
     "name": "sam2.1_hiera_large.pt",
     "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
   },
-  "source_commit": "8912a7530f99072434151c0d800fe21c80c2c44d",
+  "source_commit": "53f39d98f0c534da8a3be7271d9e91a2cfe7b0b4",
   "hardware": {
     "gpu_names": [
       "NVIDIA GeForce RTX 3090",
